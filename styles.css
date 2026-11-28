@@ -142,7 +142,8 @@ hr.sep{border:0;border-top:1px solid var(--border);margin:0}
 
 /* ---------- pricing ---------- */
 .tabs{display:inline-flex;position:relative;background:var(--bg-2);border:1px solid var(--border);border-radius:10px;padding:3px;margin-top:22px}
-.tabs button{position:relative;z-index:1;font:inherit;font-size:13px;font-weight:500;border:0;background:transparent;color:var(--text-2);height:30px;padding:0 12px;border-radius:7px;cursor:pointer;transition:color .2s}
+.tabs button{position:relative;z-index:1;font:inherit;font-size:13px;font-weight:500;border:0;background:transparent;color:var(--text-2);height:30px;padding:0 12px;border-radius:7px;cursor:pointer;transition:color .2s;white-space:nowrap}
+@media (max-width:380px){.tabs button{padding:0 9px;font-size:12.5px}}
 .tabs button[aria-selected="true"]{color:var(--text)}
 .tabs .pill{position:absolute;top:3px;bottom:3px;left:3px;background:var(--card);border-radius:7px;box-shadow:var(--shadow);transition:transform .35s var(--ease-out),width .35s var(--ease-out)}
 .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
