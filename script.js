@@ -24,7 +24,7 @@
     var sel = document.getElementById('lang'); if (sel) sel.value = code;
     var done = function (d) { DICT = d; apply(d); setThemeLabel(); document.documentElement.classList.remove('i18n-wait'); };
     if (code === 'en') return done({});
-    fetch('i18n/' + code + '.json?v=3').then(function (r) { return r.json(); }).then(done)
+    fetch('i18n/' + code + '.json?v=4').then(function (r) { return r.json(); }).then(done)
       .catch(function () { done({}); });
   }
   var sel = document.getElementById('lang');
