@@ -1,73 +1,82 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Legal and privacy — CRA Desk</title>
-<meta name="description" content="Service terms, privacy and imprint of CRA Desk.">
-<meta name="theme-color" content="#FCFCFC">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23171717'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23E5484D'/%3E%3C/svg%3E">
+<meta charset="utf-8"/>
+<script>
+window.CRA_LANGS={en:'English',uk:'Українська',pl:'Polski',cs:'Čeština',sk:'Slovenčina',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',nl:'Nederlands',pt:'Português',ro:'Română',hu:'Magyar',lt:'Lietuvių',lv:'Latviešu',et:'Eesti',fi:'Suomi',sv:'Svenska',da:'Dansk',bg:'Български',hr:'Hrvatski',sl:'Slovenščina',el:'Ελληνικά'};
+(function(){var d=document.documentElement,L=window.CRA_LANGS,g=function(k){try{return localStorage.getItem(k)}catch(e){return null}};
+d.dataset.theme=g('theme')==='dark'?'dark':'light';
+var c=g('lang');
+if(!L[c]){c=null;var n=navigator.languages||[navigator.language||''];
+for(var i=0;i<n.length&&!c;i++){var b=(n[i]||'').toLowerCase().split('-')[0];if(b==='ua')b='uk';if(b==='nb'||b==='no')b=null;if(b&&b!=='en'&&L[b])c=b;}
+if(!c){var z={Kiev:'uk',Kyiv:'uk',Uzhgorod:'uk',Zaporozhye:'uk',Simferopol:'uk',Warsaw:'pl',Prague:'cs',Bratislava:'sk',Berlin:'de',Busingen:'de',Vienna:'de',Zurich:'de',Vaduz:'de',Paris:'fr',Luxembourg:'fr',Monaco:'fr',Brussels:'nl',Madrid:'es',Rome:'it',Amsterdam:'nl',Lisbon:'pt',Bucharest:'ro',Chisinau:'ro',Budapest:'hu',Vilnius:'lt',Riga:'lv',Tallinn:'et',Helsinki:'fi',Stockholm:'sv',Copenhagen:'da',Sofia:'bg',Zagreb:'hr',Ljubljana:'sl',Athens:'el',Nicosia:'el',Famagusta:'el'};
+try{var t=Intl.DateTimeFormat().resolvedOptions().timeZone||'';c=z[t.split('/').pop()]||null;if(!L[c])c=null}catch(e){}}}
+c=c||'en';window.CRA_LANG=c;d.lang=c;if(c!=='en'){d.classList.add('i18n-wait');setTimeout(function(){d.classList.remove('i18n-wait')},2500)}})();
+</script>
+
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title data-i18n="lT">Legal and privacy — CRA Desk</title>
+<meta content="Service terms, privacy and imprint of CRA Desk." data-i18n-content="lD" name="description"/>
+<meta content="#FCFCFC" name="theme-color"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="styles.css?v=3" rel="stylesheet"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23171717'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23E5484D'/%3E%3C/svg%3E" rel="icon"/>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" data-i18n="l1" href="#main">Skip to content</a>
 <header class="top" id="top">
-  <div class="top-in">
-    <a class="brand" href="index.html"><i aria-hidden="true"></i>CRA Desk</a>
-    <nav class="links" aria-label="Main">
-      <a href="index.html#documents" class="hide-s">Documents</a>
-      <a href="index.html#pricing" class="hide-s">Pricing</a>
-      <a href="cra.html">Guide</a>
-      <a href="index.html#check" class="btn sm dark">Free check</a>
-    </nav>
-  </div>
+<div class="top-in">
+<a class="brand" href="index.html"><i aria-hidden="true"></i>CRA Desk</a>
+<nav aria-label="Main" class="links" data-i18n-aria-label="l35">
+<a class="hide-s" data-i18n="l2" href="index.html#documents">Documents</a>
+<a class="hide-s" data-i18n="l3" href="index.html#pricing">Pricing</a>
+<a class="hide-m" data-i18n="l4" href="cra.html">Guide</a>
+<a class="btn sm dark" data-i18n="l5" href="index.html#check">Free check</a>
+</nav>
+<div class="tools"><select id="lang" class="lang" aria-label="Language" data-i18n-aria-label="j13"></select><button id="theme" class="theme-btn" type="button" aria-label="Switch to dark theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div>
+</div>
 </header>
-
-<main id="main" class="col">
-  <header class="page-head">
-    <span class="eyebrow rv"><b>Legal</b> Short and readable</span>
-    <h1 class="rv">The small print</h1>
-    <nav class="toc rv" aria-label="On this page"><a href="#scope">Scope</a><a href="#privacy">Privacy</a><a href="#imprint">Imprint</a></nav>
-  </header>
-
-  <article class="prose">
-    <h2 id="scope" class="rv">What we do and don't do</h2>
-    <p class="rv">CRA Desk prepares draft documentation for the EU Cyber Resilience Act based on information the client provides.</p>
-    <ul class="rv">
-      <li>We do not provide legal advice, certification, testing or notified-body assessment.</li>
-      <li>The manufacturer remains responsible for the product's compliance and signs the EU declaration of conformity.</li>
-      <li>A document counts as accepted once the client approves it in writing, or after 5 working days without comments.</li>
-      <li>Our liability is limited to the amount paid for the order.</li>
-      <li>Payment: 50% upfront, 50% on delivery. The upfront payment is non-refundable once work has started.</li>
-    </ul>
-    <p class="rv">Full terms are in the contract sent before each order.</p>
-
-    <h2 id="privacy" class="rv">Privacy</h2>
-    <h3 class="rv">What we collect</h3>
-    <p class="rv">Only what you send by email: your name, work email, company, and the product details you choose to share.</p>
-    <h3 class="rv">Why</h3>
-    <p class="rv">To answer your request and, if you order, to do the work. We don't sell or share your data and don't send newsletters you didn't ask for.</p>
-    <h3 class="rv">This website</h3>
-    <p class="rv">No cookies, no analytics, no tracking. The request form is delivered to our inbox by FormSubmit (formsubmit.co), which passes the fields you typed on to us by email. Fonts load from Google Fonts, which sees your IP address when the page loads.</p>
-    <h3 class="rv">Technical data</h3>
-    <p class="rv">Architecture details and source-code access are used only for your project, never published, and deleted on request after the project ends. We don't put client confidential data into tools that train on it.</p>
-    <h3 class="rv">Your rights</h3>
-    <p class="rv">Under the GDPR you can ask what we hold about you and have it corrected or deleted. Write to <a href="mailto:cradesk@gmail.com">cradesk@gmail.com</a>.</p>
-
-    <h2 id="imprint" class="rv">Imprint</h2>
-    <div class="callout rv"><b>CRA Desk</b>[Operator name and address — to be added]<br>Email: <a href="mailto:cradesk@gmail.com">cradesk@gmail.com</a></div>
-  </article>
+<main class="col" id="main">
+<header class="page-head">
+<span class="eyebrow rv" data-i18n="l6"><b>Legal</b> Short and readable</span>
+<h1 class="rv" data-i18n="l7">The small print</h1>
+<nav aria-label="On this page" class="toc rv" data-i18n-aria-label="l36"><a data-i18n="l8" href="#scope">Scope</a><a data-i18n="l9" href="#privacy">Privacy</a><a data-i18n="l10" href="#imprint">Imprint</a></nav>
+</header>
+<article class="prose">
+<h2 class="rv" data-i18n="l11" id="scope">What we do and don't do</h2>
+<p class="rv" data-i18n="l12">CRA Desk prepares draft documentation for the EU Cyber Resilience Act based on information the client provides.</p>
+<ul class="rv">
+<li data-i18n="l13">We do not provide legal advice, certification, testing or notified-body assessment.</li>
+<li data-i18n="l14">The manufacturer remains responsible for the product's compliance and signs the EU declaration of conformity.</li>
+<li data-i18n="l15">A document counts as accepted once the client approves it in writing, or after 5 working days without comments.</li>
+<li data-i18n="l16">Our liability is limited to the amount paid for the order.</li>
+<li data-i18n="l17">Payment: 50% upfront, 50% on delivery. The upfront payment is non-refundable once work has started.</li>
+</ul>
+<p class="rv" data-i18n="l18">Full terms are in the contract sent before each order.</p>
+<h2 class="rv" data-i18n="l19" id="privacy">Privacy</h2>
+<h3 class="rv" data-i18n="l20">What we collect</h3>
+<p class="rv" data-i18n="l21">Only what you send by email: your name, work email, company, and the product details you choose to share.</p>
+<h3 class="rv" data-i18n="l22">Why</h3>
+<p class="rv" data-i18n="l23">To answer your request and, if you order, to do the work. We don't sell or share your data and don't send newsletters you didn't ask for.</p>
+<h3 class="rv" data-i18n="l24">This website</h3>
+<p class="rv" data-i18n="l25">No cookies, no analytics, no tracking. The request form is stored in Google Forms, and Google emails us your answers. Your language and theme choice stay in your own browser. Fonts load from Google Fonts, which sees your IP address when the page loads.</p>
+<h3 class="rv" data-i18n="l26">Technical data</h3>
+<p class="rv" data-i18n="l27">Architecture details and source-code access are used only for your project, never published, and deleted on request after the project ends. We don't put client confidential data into tools that train on it.</p>
+<h3 class="rv" data-i18n="l28">Your rights</h3>
+<p class="rv" data-i18n="l29">Under the GDPR you can ask what we hold about you and have it corrected or deleted. Write to <a href="mailto:cradesk@gmail.com">cradesk@gmail.com</a>.</p>
+<h2 class="rv" data-i18n="l30" id="imprint">Imprint</h2>
+<div class="callout rv" data-i18n="l31"><b>CRA Desk</b>[Operator name and address — to be added]<br/>Email: <a href="mailto:cradesk@gmail.com">cradesk@gmail.com</a></div>
+</article>
 </main>
-
 <footer class="foot">
-  <div class="foot-in">
-    <p>Not legal advice, certification or notified-body assessment.</p>
-    <nav aria-label="Footer"><a href="index.html">Home</a><a href="cra.html">Guide</a><a href="mailto:cradesk@gmail.com">cradesk@gmail.com</a></nav>
-  </div>
+<div class="foot-in">
+<p data-i18n="l32">Not legal advice, certification or notified-body assessment.</p>
+<nav aria-label="Footer" data-i18n-aria-label="l37"><a data-i18n="l33" href="index.html">Home</a><a data-i18n="l34" href="cra.html">Guide</a><a href="mailto:cradesk@gmail.com">cradesk@gmail.com</a></nav>
+</div>
 </footer>
-<script src="script.js?v=2"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>

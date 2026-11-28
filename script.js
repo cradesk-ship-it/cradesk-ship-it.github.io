@@ -1,4 +1,52 @@
 (function () {
+  // ---------- Language and theme ----------
+  var LANGS = window.CRA_LANGS;
+  var EN = {}, DICT = {};
+  var T = window.T = function (k) { return DICT[k] || EN[k] || k; };
+  function apply(d) {
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var k = el.dataset.i18n;
+      if (!(k in EN)) EN[k] = el.tagName === 'TITLE' ? el.textContent : el.innerHTML;
+      var v = d[k] || EN[k];
+      if (el.tagName === 'TITLE') el.textContent = v; else if (el.innerHTML !== v) el.innerHTML = v;
+    });
+    ['placeholder', 'aria-label', 'content'].forEach(function (a) {
+      document.querySelectorAll('[data-i18n-' + a + ']').forEach(function (el) {
+        var k = el.getAttribute('data-i18n-' + a);
+        if (!(k in EN)) EN[k] = el.getAttribute(a);
+        el.setAttribute(a, d[k] || EN[k]);
+      });
+    });
+  }
+  function setLang(code, save) {
+    if (save) try { localStorage.setItem('lang', code); } catch (e) {}
+    document.documentElement.lang = code;
+    var sel = document.getElementById('lang'); if (sel) sel.value = code;
+    var done = function (d) { DICT = d; apply(d); setThemeLabel(); document.documentElement.classList.remove('i18n-wait'); };
+    if (code === 'en') return done({});
+    fetch('i18n/' + code + '.json?v=3').then(function (r) { return r.json(); }).then(done)
+      .catch(function () { done({}); });
+  }
+  var sel = document.getElementById('lang');
+  if (sel && LANGS) {
+    Object.keys(LANGS).forEach(function (c) { var o = document.createElement('option'); o.value = c; o.textContent = c.toUpperCase() + ' · ' + LANGS[c]; sel.appendChild(o); });
+    sel.addEventListener('change', function () { setLang(sel.value, true); });
+  }
+  var themeBtn = document.getElementById('theme');
+  function setThemeLabel() {
+    if (!themeBtn) return;
+    var dark = document.documentElement.dataset.theme === 'dark';
+    var l = T(dark ? 'j15' : 'j14'); themeBtn.setAttribute('aria-label', l); themeBtn.title = l;
+  }
+  if (themeBtn) themeBtn.addEventListener('click', function () {
+    var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = next === 'dark' ? '#0A0A0A' : '#FCFCFC';
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    setThemeLabel();
+  });
+  setLang(window.CRA_LANG || 'en', false);
+
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var DAY = 86400000;
   var today = new Date(); today.setHours(0, 0, 0, 0);
@@ -83,42 +131,36 @@
         form.classList.add('err');
         var card = form.parentElement;
         card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
-        toast('A few fields are missing', 'Company, a valid work email and the product are needed.', false);
+        toast(T('j5'), T('j6'), false);
         return;
       }
       if (v('_honey')) return; // bots fill the hidden field
       busy = true; btn.disabled = true; btn.style.opacity = '.6';
-      var label = btn.innerHTML; btn.textContent = 'Sending… up to a minute';
-      fetch('https://formsubmit.co/ajax/cradesk@gmail.com', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          _subject: v('plan') + ': ' + v('company'),
-          _replyto: v('email'),
-          _template: 'table',
-          _captcha: 'false',
-          Request: v('plan'),
-          Company: v('company'),
-          Email: v('email'),
-          Market: v('market'),
-          'Team size': v('size'),
-          Product: v('product')
-        })
-      }).then(function (r) { return r.json().catch(function () { return {}; }); })
-        .then(function (d) {
-          if (d && (d.success === true || d.success === 'true')) {
-            form.reset(); form.classList.remove('err');
-            toast('Request received', 'We reply within one working day from cradesk@gmail.com.', true);
-          } else { throw new Error('rejected'); }
+      var label = btn.innerHTML; btn.textContent = T('j7');
+      // Google Form owned by cradesk@gmail.com; Google emails us on every response
+      var body = new URLSearchParams();
+      body.append('entry.324623318', v('plan'));
+      body.append('entry.323335722', v('company'));
+      body.append('entry.1084106595', v('email'));
+      body.append('entry.692543322', v('market'));
+      body.append('entry.1189624704', v('size'));
+      body.append('entry.1646570900', v('product'));
+      body.append('entry.716793688', document.documentElement.lang || 'en');
+      fetch('https://docs.google.com/forms/d/e/1FAIpQLSe8ZghkLHDbJ8WbW91qVjH0oS26pe4b9f6PKYK9mRMTt8Gl_g/formResponse', {
+        method: 'POST', mode: 'no-cors', body: body
+      }).then(function () {
+          form.reset(); form.classList.remove('err');
+          toast(T('j1'), T('j2'), true);
         })
         .catch(function () {
-          toast('Could not send', 'Please email cradesk@gmail.com directly. Sorry about that.', false);
+          toast(T('j3'), T('j4'), false);
         })
         .then(function () { busy = false; btn.disabled = false; btn.style.opacity = ''; btn.innerHTML = label; });
     };
     // Plan buttons in pricing preselect the request type
-    document.querySelectorAll('[data-plan]').forEach(function (a) {
-      a.addEventListener('click', function () { form.elements.plan.value = a.dataset.plan; });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('[data-plan]');
+      if (a) form.elements.plan.value = a.dataset.plan;
     });
     form.addEventListener('submit', function (e) { e.preventDefault(); send(); });
     form.addEventListener('keydown', function (e) {
@@ -165,7 +207,7 @@
   // Quiz
   var quiz = document.getElementById('quiz');
   if (quiz) {
-    var ans = {}, out = document.getElementById('quiz-out'), tx = out.querySelector('.tx');
+    var ans = {}, out = document.getElementById('quiz-out');
     quiz.querySelectorAll('.qz').forEach(function (q) {
       q.querySelectorAll('button').forEach(function (b) {
         b.addEventListener('click', function () {
@@ -176,12 +218,12 @@
     });
     function render() {
       out.classList.remove('yes', 'no');
-      if (ans.excl === 'yes') { out.classList.add('no'); tx.textContent = 'Probably not CRA. Medical devices, vehicles, aviation and marine equipment have their own EU rules. The free check can confirm.'; return; }
-      if (ans.eu === 'no') { out.classList.add('no'); tx.textContent = 'If you never sell in the EU, CRA does not apply. Once you plan to, it will.'; return; }
-      if (ans.conn === 'no') { out.classList.add('no'); tx.textContent = 'With no data connection of any kind, CRA most likely does not apply.'; return; }
-      if (Object.keys(ans).length < 3) { tx.textContent = 'Answer all three questions.'; return; }
+      if (ans.excl === 'yes') { out.classList.add('no'); out.querySelector('.tx').textContent = T('j8'); return; }
+      if (ans.eu === 'no') { out.classList.add('no'); out.querySelector('.tx').textContent = T('j9'); return; }
+      if (ans.conn === 'no') { out.classList.add('no'); out.querySelector('.tx').textContent = T('j10'); return; }
+      if (Object.keys(ans).length < 3) { out.querySelector('.tx').textContent = T('j11'); return; }
       out.classList.add('yes');
-      tx.innerHTML = 'CRA most likely applies. Reporting duties already apply since 11 September 2026. <a href="index.html#check">Get the free written check</a>.';
+      out.querySelector('.tx').innerHTML = T('j12');
     }
   }
 })();

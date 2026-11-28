@@ -1,103 +1,106 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Does the Cyber Resilience Act apply to you? — CRA Desk</title>
-<meta name="description" content="A plain-language guide to the EU Cyber Resilience Act for small hardware and software teams: who it covers, key dates, what you must prepare.">
-<meta name="theme-color" content="#FCFCFC">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23171717'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23E5484D'/%3E%3C/svg%3E">
+<meta charset="utf-8"/>
+<script>
+window.CRA_LANGS={en:'English',uk:'Українська',pl:'Polski',cs:'Čeština',sk:'Slovenčina',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',nl:'Nederlands',pt:'Português',ro:'Română',hu:'Magyar',lt:'Lietuvių',lv:'Latviešu',et:'Eesti',fi:'Suomi',sv:'Svenska',da:'Dansk',bg:'Български',hr:'Hrvatski',sl:'Slovenščina',el:'Ελληνικά'};
+(function(){var d=document.documentElement,L=window.CRA_LANGS,g=function(k){try{return localStorage.getItem(k)}catch(e){return null}};
+d.dataset.theme=g('theme')==='dark'?'dark':'light';
+var c=g('lang');
+if(!L[c]){c=null;var n=navigator.languages||[navigator.language||''];
+for(var i=0;i<n.length&&!c;i++){var b=(n[i]||'').toLowerCase().split('-')[0];if(b==='ua')b='uk';if(b==='nb'||b==='no')b=null;if(b&&b!=='en'&&L[b])c=b;}
+if(!c){var z={Kiev:'uk',Kyiv:'uk',Uzhgorod:'uk',Zaporozhye:'uk',Simferopol:'uk',Warsaw:'pl',Prague:'cs',Bratislava:'sk',Berlin:'de',Busingen:'de',Vienna:'de',Zurich:'de',Vaduz:'de',Paris:'fr',Luxembourg:'fr',Monaco:'fr',Brussels:'nl',Madrid:'es',Rome:'it',Amsterdam:'nl',Lisbon:'pt',Bucharest:'ro',Chisinau:'ro',Budapest:'hu',Vilnius:'lt',Riga:'lv',Tallinn:'et',Helsinki:'fi',Stockholm:'sv',Copenhagen:'da',Sofia:'bg',Zagreb:'hr',Ljubljana:'sl',Athens:'el',Nicosia:'el',Famagusta:'el'};
+try{var t=Intl.DateTimeFormat().resolvedOptions().timeZone||'';c=z[t.split('/').pop()]||null;if(!L[c])c=null}catch(e){}}}
+c=c||'en';window.CRA_LANG=c;d.lang=c;if(c!=='en'){d.classList.add('i18n-wait');setTimeout(function(){d.classList.remove('i18n-wait')},2500)}})();
+</script>
+
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title data-i18n="gT">Does the Cyber Resilience Act apply to you? — CRA Desk</title>
+<meta content="A plain-language guide to the EU Cyber Resilience Act for small hardware and software teams: who it covers, key dates, what you must prepare." data-i18n-content="gD" name="description"/>
+<meta content="#FCFCFC" name="theme-color"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="styles.css?v=3" rel="stylesheet"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23171717'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23E5484D'/%3E%3C/svg%3E" rel="icon"/>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" data-i18n="g1" href="#main">Skip to content</a>
 <header class="top" id="top">
-  <div class="top-in">
-    <a class="brand" href="index.html"><i aria-hidden="true"></i>CRA Desk</a>
-    <nav class="links" aria-label="Main">
-      <a href="index.html#documents" class="hide-s">Documents</a>
-      <a href="index.html#pricing" class="hide-s">Pricing</a>
-      <a href="cra.html" aria-current="page">Guide</a>
-      <a href="index.html#check" class="btn sm dark">Free check</a>
-    </nav>
-  </div>
+<div class="top-in">
+<a class="brand" href="index.html"><i aria-hidden="true"></i>CRA Desk</a>
+<nav aria-label="Main" class="links" data-i18n-aria-label="g63">
+<a class="hide-s" data-i18n="g2" href="index.html#documents">Documents</a>
+<a class="hide-s" data-i18n="g3" href="index.html#pricing">Pricing</a>
+<a class="hide-m" aria-current="page" data-i18n="g4" href="cra.html">Guide</a>
+<a class="btn sm dark" data-i18n="g5" href="index.html#check">Free check</a>
+</nav>
+<div class="tools"><select id="lang" class="lang" aria-label="Language" data-i18n-aria-label="j13"></select><button id="theme" class="theme-btn" type="button" aria-label="Switch to dark theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div>
+</div>
 </header>
-
-<main id="main" class="col">
-  <header class="page-head">
-    <span class="eyebrow rv"><b>Guide</b> 6 min read · November 2026</span>
-    <h1 class="rv">Does the Cyber Resilience Act apply to you?</h1>
-    <p class="lead rv">CRA in plain language, for teams that make connected devices or the software that runs them. Three questions below give you the answer in twenty seconds.</p>
-    <nav class="toc rv" aria-label="On this page">
-      <a href="#test">Quick test</a><a href="#what">What it is</a><a href="#who">Who it covers</a><a href="#dates">Dates</a><a href="#classes">Classes</a><a href="#docs">Documents</a><a href="#report">24-hour rule</a>
-    </nav>
-  </header>
-
-  <article class="prose">
-    <h2 id="test" class="rv">Quick test</h2>
-    <div class="quiz rv" id="quiz">
-      <div class="qz" data-q="eu"><p>Do you sell, or plan to sell, the product in the EU?</p><div class="seg"><button type="button" data-v="yes" aria-pressed="false">Yes</button><button type="button" data-v="no" aria-pressed="false">No</button></div></div>
-      <div class="qz" data-q="conn"><p>Can it connect to anything: internet, Wi-Fi, Bluetooth, USB, another device, an app?</p><div class="seg"><button type="button" data-v="yes" aria-pressed="false">Yes</button><button type="button" data-v="no" aria-pressed="false">No</button></div></div>
-      <div class="qz" data-q="excl"><p>Is it a medical device, a vehicle or vehicle part, aviation or marine equipment?</p><div class="seg"><button type="button" data-v="no" aria-pressed="false">No</button><button type="button" data-v="yes" aria-pressed="false">Yes</button></div></div>
-      <div class="qz-out" id="quiz-out" aria-live="polite"><span class="ic" aria-hidden="true"></span><span class="tx">Answer all three questions.</span></div>
-    </div>
-
-    <h2 id="what" class="rv">What CRA is</h2>
-    <p class="rv">The Cyber Resilience Act, Regulation (EU) 2024/2847, sets cybersecurity rules for every product with digital elements sold in the EU: hardware with software inside, and standalone software. Think of it as CE marking for security. The manufacturer has to design the product securely, handle vulnerabilities for years after release, and prove it with documents.</p>
-
-    <h2 id="who" class="rv">Who it covers</h2>
-    <p class="rv">Manufacturers first: whoever puts the product on the EU market under their own name. Importers and distributors have duties too. Company size doesn't matter. A five-person startup selling a smart lock is covered the same way as a large brand.</p>
-    <ul class="rv">
-      <li>Smart home devices, locks, cameras, sensors, trackers</li>
-      <li>Wearables, consumer electronics, connected toys</li>
-      <li>Industrial equipment with firmware, routers, gateways</li>
-      <li>Apps that come with these products, and standalone software</li>
-    </ul>
-    <p class="rv">Not covered: products with their own sector rules, such as medical devices, motor vehicles, aviation and marine equipment. Pure SaaS is mostly outside CRA but may fall under NIS2.</p>
-
-    <h2 id="dates" class="rv">Key dates</h2>
-    <table class="tbl rv">
-      <thead><tr><th>Date</th><th>What happens</th></tr></thead>
-      <tbody>
-        <tr><td>11 Sep 2026</td><td>Reporting actively exploited vulnerabilities and severe incidents to ENISA becomes mandatory. Already in force.</td></tr>
-        <tr><td>11 Dec 2026</td><td>SECURE grant applications close: 50% co-funding of CRA work for EU/EEA SMEs.</td></tr>
-        <tr><td>11 Dec 2027</td><td>All main requirements apply: secure design, technical documentation, conformity assessment, CE marking, declaration of conformity.</td></tr>
-      </tbody>
-    </table>
-    <div class="callout warn rv"><b>Fines</b>Breaking the essential requirements or the reporting duties can cost up to €15 million or 2.5% of worldwide annual turnover, whichever is higher. Authorities can also pull the product off the market.</div>
-
-    <h2 id="classes" class="rv">Product classes</h2>
-    <p class="rv">Most products are in the <b>default</b> class: the manufacturer assesses conformity itself. <b>Important</b> products (Annex III, such as password managers, VPNs, routers, smart home security devices) need a harmonised standard or a third party. <b>Critical</b> products (Annex IV, such as smart meter gateways and smartcards) need certification. Your class decides how much work and money compliance takes.</p>
-
-    <h2 id="docs" class="rv">What you must prepare</h2>
-    <ul class="rv">
-      <li><b>Cybersecurity risk assessment</b> for the product</li>
-      <li><b>Technical documentation</b> (Article 31, Annex VII), kept for at least 10 years or the support period</li>
-      <li><b>SBOM</b>: a list of all software components</li>
-      <li><b>Vulnerability handling process</b> and a public disclosure policy with a contact point</li>
-      <li><b>User information</b>: security instructions and how long you provide updates</li>
-      <li><b>EU declaration of conformity</b> (Annex V), signed by you</li>
-    </ul>
-
-    <h2 id="report" class="rv">The 24-hour rule</h2>
-    <p class="rv">Article 14 already applies. Once you learn of an actively exploited vulnerability in your product, you send ENISA's single reporting platform an early warning within 24 hours, a notification within 72 hours, and a final report within 14 days of a fix being available. Severe incidents follow a similar track with a one-month final report. Without a written playbook, a team that has never done this will miss the first window.</p>
-
-    <div class="callout rv"><b>Next step</b>Find out your product class and what's missing. The <a href="index.html#check">free written check</a> answers both by email within one working day.</div>
-    <p class="rv"><a class="btn dark" href="index.html#check">Get the free check</a></p>
-
-    <p class="disc">General information, not legal advice. Sources: Regulation (EU) 2024/2847, the European Commission's CRA reporting page, ENISA. Check the official text for your case.</p>
-  </article>
+<main class="col" id="main">
+<header class="page-head">
+<span class="eyebrow rv" data-i18n="g6"><b>Guide</b> 6 min read · November 2026</span>
+<h1 class="rv" data-i18n="g7">Does the Cyber Resilience Act apply to you?</h1>
+<p class="lead rv" data-i18n="g8">CRA in plain language, for teams that make connected devices or the software that runs them. Three questions below give you the answer in twenty seconds.</p>
+<nav aria-label="On this page" class="toc rv" data-i18n-aria-label="g64">
+<a data-i18n="g9" href="#test">Quick test</a><a data-i18n="g10" href="#what">What it is</a><a data-i18n="g11" href="#who">Who it covers</a><a data-i18n="g12" href="#dates">Dates</a><a data-i18n="g13" href="#classes">Classes</a><a data-i18n="g14" href="#docs">Documents</a><a data-i18n="g15" href="#report">24-hour rule</a>
+</nav>
+</header>
+<article class="prose">
+<h2 class="rv" data-i18n="g16" id="test">Quick test</h2>
+<div class="quiz rv" id="quiz">
+<div class="qz" data-q="eu"><p data-i18n="g17">Do you sell, or plan to sell, the product in the EU?</p><div class="seg"><button aria-pressed="false" data-i18n="g18" data-v="yes" type="button">Yes</button><button aria-pressed="false" data-i18n="g19" data-v="no" type="button">No</button></div></div>
+<div class="qz" data-q="conn"><p data-i18n="g20">Can it connect to anything: internet, Wi-Fi, Bluetooth, USB, another device, an app?</p><div class="seg"><button aria-pressed="false" data-i18n="g21" data-v="yes" type="button">Yes</button><button aria-pressed="false" data-i18n="g22" data-v="no" type="button">No</button></div></div>
+<div class="qz" data-q="excl"><p data-i18n="g23">Is it a medical device, a vehicle or vehicle part, aviation or marine equipment?</p><div class="seg"><button aria-pressed="false" data-i18n="g24" data-v="no" type="button">No</button><button aria-pressed="false" data-i18n="g25" data-v="yes" type="button">Yes</button></div></div>
+<div aria-live="polite" class="qz-out" data-i18n="g26" id="quiz-out"><span aria-hidden="true" class="ic"></span><span class="tx">Answer all three questions.</span></div>
+</div>
+<h2 class="rv" data-i18n="g27" id="what">What CRA is</h2>
+<p class="rv" data-i18n="g28">The Cyber Resilience Act, Regulation (EU) 2024/2847, sets cybersecurity rules for every product with digital elements sold in the EU: hardware with software inside, and standalone software. Think of it as CE marking for security. The manufacturer has to design the product securely, handle vulnerabilities for years after release, and prove it with documents.</p>
+<h2 class="rv" data-i18n="g29" id="who">Who it covers</h2>
+<p class="rv" data-i18n="g30">Manufacturers first: whoever puts the product on the EU market under their own name. Importers and distributors have duties too. Company size doesn't matter. A five-person startup selling a smart lock is covered the same way as a large brand.</p>
+<ul class="rv">
+<li data-i18n="g31">Smart home devices, locks, cameras, sensors, trackers</li>
+<li data-i18n="g32">Wearables, consumer electronics, connected toys</li>
+<li data-i18n="g33">Industrial equipment with firmware, routers, gateways</li>
+<li data-i18n="g34">Apps that come with these products, and standalone software</li>
+</ul>
+<p class="rv" data-i18n="g35">Not covered: products with their own sector rules, such as medical devices, motor vehicles, aviation and marine equipment. Pure SaaS is mostly outside CRA but may fall under NIS2.</p>
+<h2 class="rv" data-i18n="g36" id="dates">Key dates</h2>
+<table class="tbl rv">
+<thead><tr><th data-i18n="g37">Date</th><th data-i18n="g38">What happens</th></tr></thead>
+<tbody>
+<tr><td data-i18n="g39">11 Sep 2026</td><td data-i18n="g40">Reporting actively exploited vulnerabilities and severe incidents to ENISA becomes mandatory. Already in force.</td></tr>
+<tr><td data-i18n="g41">11 Dec 2026</td><td data-i18n="g42">SECURE grant applications close: 50% co-funding of CRA work for EU/EEA SMEs.</td></tr>
+<tr><td data-i18n="g43">11 Dec 2027</td><td data-i18n="g44">All main requirements apply: secure design, technical documentation, conformity assessment, CE marking, declaration of conformity.</td></tr>
+</tbody>
+</table>
+<div class="callout warn rv" data-i18n="g45"><b>Fines</b>Breaking the essential requirements or the reporting duties can cost up to €15 million or 2.5% of worldwide annual turnover, whichever is higher. Authorities can also pull the product off the market.</div>
+<h2 class="rv" data-i18n="g46" id="classes">Product classes</h2>
+<p class="rv" data-i18n="g47">Most products are in the <b>default</b> class: the manufacturer assesses conformity itself. <b>Important</b> products (Annex III, such as password managers, VPNs, routers, smart home security devices) need a harmonised standard or a third party. <b>Critical</b> products (Annex IV, such as smart meter gateways and smartcards) need certification. Your class decides how much work and money compliance takes.</p>
+<h2 class="rv" data-i18n="g48" id="docs">What you must prepare</h2>
+<ul class="rv">
+<li data-i18n="g49"><b>Cybersecurity risk assessment</b> for the product</li>
+<li data-i18n="g50"><b>Technical documentation</b> (Article 31, Annex VII), kept for at least 10 years or the support period</li>
+<li data-i18n="g51"><b>SBOM</b>: a list of all software components</li>
+<li data-i18n="g52"><b>Vulnerability handling process</b> and a public disclosure policy with a contact point</li>
+<li data-i18n="g53"><b>User information</b>: security instructions and how long you provide updates</li>
+<li data-i18n="g54"><b>EU declaration of conformity</b> (Annex V), signed by you</li>
+</ul>
+<h2 class="rv" data-i18n="g55" id="report">The 24-hour rule</h2>
+<p class="rv" data-i18n="g56">Article 14 already applies. Once you learn of an actively exploited vulnerability in your product, you send ENISA's single reporting platform an early warning within 24 hours, a notification within 72 hours, and a final report within 14 days of a fix being available. Severe incidents follow a similar track with a one-month final report. Without a written playbook, a team that has never done this will miss the first window.</p>
+<div class="callout rv" data-i18n="g57"><b>Next step</b>Find out your product class and what's missing. The <a href="index.html#check">free written check</a> answers both by email within one working day.</div>
+<p class="rv" data-i18n="g58"><a class="btn dark" href="index.html#check">Get the free check</a></p>
+<p class="disc" data-i18n="g59">General information, not legal advice. Sources: Regulation (EU) 2024/2847, the European Commission's CRA reporting page, ENISA. Check the official text for your case.</p>
+</article>
 </main>
-
 <footer class="foot">
-  <div class="foot-in">
-    <p>CRA Desk prepares draft documentation based on information you provide. Not legal advice, certification or notified-body assessment.</p>
-    <nav aria-label="Footer"><a href="index.html">Home</a><a href="legal.html">Legal &amp; privacy</a><a href="mailto:cradesk@gmail.com">cradesk@gmail.com</a></nav>
-  </div>
+<div class="foot-in">
+<p data-i18n="g60">CRA Desk prepares draft documentation based on information you provide. Not legal advice, certification or notified-body assessment.</p>
+<nav aria-label="Footer" data-i18n-aria-label="g65"><a data-i18n="g61" href="index.html">Home</a><a data-i18n="g62" href="legal.html">Legal &amp; privacy</a><a href="mailto:cradesk@gmail.com">cradesk@gmail.com</a></nav>
+</div>
 </footer>
-<script src="script.js?v=2"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>

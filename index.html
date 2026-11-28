@@ -1,267 +1,259 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CRA Desk — Cyber Resilience Act paperwork for small hardware teams</title>
-<meta name="description" content="Technical file, SBOM, vulnerability policy and 24-hour reporting playbook for the EU Cyber Resilience Act. Fixed price, 7 days, everything by email.">
-<meta name="theme-color" content="#FCFCFC">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23171717'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23E5484D'/%3E%3C/svg%3E">
+<meta charset="utf-8"/>
+<script>
+window.CRA_LANGS={en:'English',uk:'Українська',pl:'Polski',cs:'Čeština',sk:'Slovenčina',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',nl:'Nederlands',pt:'Português',ro:'Română',hu:'Magyar',lt:'Lietuvių',lv:'Latviešu',et:'Eesti',fi:'Suomi',sv:'Svenska',da:'Dansk',bg:'Български',hr:'Hrvatski',sl:'Slovenščina',el:'Ελληνικά'};
+(function(){var d=document.documentElement,L=window.CRA_LANGS,g=function(k){try{return localStorage.getItem(k)}catch(e){return null}};
+d.dataset.theme=g('theme')==='dark'?'dark':'light';
+var c=g('lang');
+if(!L[c]){c=null;var n=navigator.languages||[navigator.language||''];
+for(var i=0;i<n.length&&!c;i++){var b=(n[i]||'').toLowerCase().split('-')[0];if(b==='ua')b='uk';if(b==='nb'||b==='no')b=null;if(b&&b!=='en'&&L[b])c=b;}
+if(!c){var z={Kiev:'uk',Kyiv:'uk',Uzhgorod:'uk',Zaporozhye:'uk',Simferopol:'uk',Warsaw:'pl',Prague:'cs',Bratislava:'sk',Berlin:'de',Busingen:'de',Vienna:'de',Zurich:'de',Vaduz:'de',Paris:'fr',Luxembourg:'fr',Monaco:'fr',Brussels:'nl',Madrid:'es',Rome:'it',Amsterdam:'nl',Lisbon:'pt',Bucharest:'ro',Chisinau:'ro',Budapest:'hu',Vilnius:'lt',Riga:'lv',Tallinn:'et',Helsinki:'fi',Stockholm:'sv',Copenhagen:'da',Sofia:'bg',Zagreb:'hr',Ljubljana:'sl',Athens:'el',Nicosia:'el',Famagusta:'el'};
+try{var t=Intl.DateTimeFormat().resolvedOptions().timeZone||'';c=z[t.split('/').pop()]||null;if(!L[c])c=null}catch(e){}}}
+c=c||'en';window.CRA_LANG=c;d.lang=c;if(c!=='en'){d.classList.add('i18n-wait');setTimeout(function(){d.classList.remove('i18n-wait')},2500)}})();
+</script>
+
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title data-i18n="iT">CRA Desk — Cyber Resilience Act paperwork for small hardware teams</title>
+<meta content="Technical file, SBOM, vulnerability policy and 24-hour reporting playbook for the EU Cyber Resilience Act. Fixed price, 7 days, everything by email." data-i18n-content="iD" name="description"/>
+<meta content="#FCFCFC" name="theme-color"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="styles.css?v=3" rel="stylesheet"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23171717'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23E5484D'/%3E%3C/svg%3E" rel="icon"/>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-
+<a class="skip" data-i18n="i1" href="#main">Skip to content</a>
 <header class="top" id="top">
-  <div class="top-in">
-    <a class="brand" href="index.html"><i aria-hidden="true"></i>CRA Desk</a>
-    <nav class="links" aria-label="Main">
-      <a href="#documents" class="hide-s">Documents</a>
-      <a href="#pricing" class="hide-s">Pricing</a>
-      <a href="cra.html">Guide</a>
-      <a href="#check" class="btn sm dark">Free check</a>
-    </nav>
-  </div>
+<div class="top-in">
+<a class="brand" href="index.html"><i aria-hidden="true"></i>CRA Desk</a>
+<nav aria-label="Main" class="links" data-i18n-aria-label="i151">
+<a class="hide-s" data-i18n="i2" href="#documents">Documents</a>
+<a class="hide-s" data-i18n="i3" href="#pricing">Pricing</a>
+<a class="hide-m" data-i18n="i4" href="cra.html">Guide</a>
+<a class="btn sm dark" data-i18n="i5" href="#check">Free check</a>
+</nav>
+<div class="tools"><select id="lang" class="lang" aria-label="Language" data-i18n-aria-label="j13"></select><button id="theme" class="theme-btn" type="button" aria-label="Switch to dark theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div>
+</div>
 </header>
-
 <main id="main">
-
 <section class="hero">
-  <div class="col">
-    <a class="eyebrow rv" style="--i:0" href="cra.html"><b>New</b> Art. 14 reporting applies since 11 Sep 2026 <span aria-hidden="true">→</span></a>
-    <h1 class="rv" style="--i:1">Cyber Resilience Act paperwork, <span class="muted">done in seven days.</span></h1>
-    <p class="lead rv" style="--i:2">We prepare the technical file, SBOM, vulnerability policy and 24-hour reporting playbook for small teams that sell connected products in the EU. Fixed price. Everything by email.</p>
-    <div class="cta rv" style="--i:3">
-      <a class="btn dark" href="#check">Get a free written check</a>
-      <a class="btn" href="cra.html">Does CRA apply to me?</a>
-    </div>
-    <p class="fine rv" style="--i:4">Reply within one working day · No calls · No obligation</p>
-  </div>
-
-  <div class="wide">
-    <div class="deadlines">
-      <div class="dl live rv" style="--i:5">
-        <div class="lab"><span class="dot" aria-hidden="true"></span>In force</div>
-        <div class="big num"><span data-since="2026-09-11">—</span><small>days</small></div>
-        <p>since exploited vulnerabilities must reach ENISA within 24 hours.</p>
-        <div class="bar" aria-hidden="true"><span data-progress="2026-09-11,2027-12-11"></span></div>
-      </div>
-      <div class="dl rv" style="--i:6">
-        <div class="lab"><span class="dot" aria-hidden="true"></span>Grant closes · 11 Dec 2026</div>
-        <div class="big num"><span data-count="2026-12-11">—</span><small>days left</small></div>
-        <p>EU SECURE co-funds 50% of CRA work for EU/EEA SMEs.</p>
-        <div class="bar" aria-hidden="true"><span data-progress="2026-10-01,2026-12-11"></span></div>
-      </div>
-      <div class="dl rv" style="--i:7">
-        <div class="lab"><span class="dot" aria-hidden="true"></span>Full obligations · 11 Dec 2027</div>
-        <div class="big num"><span data-count="2027-12-11">—</span><small>days left</small></div>
-        <p>Without the technical file and declaration, no sales in the EU.</p>
-        <div class="bar" aria-hidden="true"><span data-progress="2024-12-10,2027-12-11"></span></div>
-      </div>
-    </div>
-  </div>
+<div class="col">
+<a class="eyebrow rv" data-i18n="i6" href="cra.html" style="--i:0"><b>New</b> Art. 14 reporting applies since 11 Sep 2026 <span aria-hidden="true">→</span></a>
+<h1 class="rv" data-i18n="i7" style="--i:1">Cyber Resilience Act paperwork, <span class="muted">done in seven days.</span></h1>
+<p class="lead rv" data-i18n="i8" style="--i:2">We prepare the technical file, SBOM, vulnerability policy and 24-hour reporting playbook for small teams that sell connected products in the EU. Fixed price. Everything by email.</p>
+<div class="cta rv" data-i18n="i9" style="--i:3">
+<a class="btn dark" href="#check">Get a free written check</a>
+<a class="btn" href="cra.html">Does CRA apply to me?</a>
+</div>
+<p class="fine rv" data-i18n="i10" style="--i:4">Reply within one working day · No calls · No obligation</p>
+</div>
+<div class="wide">
+<div class="deadlines">
+<div class="dl live rv" style="--i:5">
+<div class="lab" data-i18n="i11"><span aria-hidden="true" class="dot"></span>In force</div>
+<div class="big num"><span data-since="2026-09-11">—</span><small data-i18n="i12">days</small></div>
+<p data-i18n="i13">since exploited vulnerabilities must reach ENISA within 24 hours.</p>
+<div aria-hidden="true" class="bar"><span data-progress="2026-09-11,2027-12-11"></span></div>
+</div>
+<div class="dl rv" style="--i:6">
+<div class="lab" data-i18n="i14"><span aria-hidden="true" class="dot"></span>Grant closes · 11 Dec 2026</div>
+<div class="big num"><span data-count="2026-12-11">—</span><small data-i18n="i15">days left</small></div>
+<p data-i18n="i16">EU SECURE co-funds 50% of CRA work for EU/EEA SMEs.</p>
+<div aria-hidden="true" class="bar"><span data-progress="2026-10-01,2026-12-11"></span></div>
+</div>
+<div class="dl rv" style="--i:7">
+<div class="lab" data-i18n="i17"><span aria-hidden="true" class="dot"></span>Full obligations · 11 Dec 2027</div>
+<div class="big num"><span data-count="2027-12-11">—</span><small data-i18n="i18">days left</small></div>
+<p data-i18n="i19">Without the technical file and declaration, no sales in the EU.</p>
+<div aria-hidden="true" class="bar"><span data-progress="2024-12-10,2027-12-11"></span></div>
+</div>
+</div>
+</div>
 </section>
-
 <div class="spacer"></div>
-
-<section class="col" aria-labelledby="why">
-  <p class="h-sec rv">01 — Why now</p>
-  <h2 class="t-sec rv" id="why">The law is real. Your team is small.</h2>
-  <p class="lead rv">CRA applies to every product with digital elements sold in the EU, whatever the size of the company behind it.</p>
-  <div class="rows">
-    <div class="row rv"><span class="ref">Art. 13</span><div><h3>Security has to be on paper</h3><p>Risk assessment, technical documentation, a list of every software component. If it isn't written down, for the regulator it doesn't exist.</p></div></div>
-    <div class="row rv"><span class="ref">Art. 14</span><div><h3>24 hours, starting now</h3><p>An exploited vulnerability or a severe incident has to reach ENISA within a day. Most small teams have no process for that yet.</p></div></div>
-    <div class="row rv"><span class="ref">Market</span><div><h3>Specialists are expensive and busy</h3><p>Consultants quote thousands of euros and months of waiting. Free tools exist, but someone on your team still has to learn the regulation.</p></div></div>
-  </div>
+<section aria-labelledby="why" class="col">
+<p class="h-sec rv" data-i18n="i20">01 — Why now</p>
+<h2 class="t-sec rv" data-i18n="i21" id="why">The law is real. Your team is small.</h2>
+<p class="lead rv" data-i18n="i22">CRA applies to every product with digital elements sold in the EU, whatever the size of the company behind it.</p>
+<div class="rows">
+<div class="row rv"><span class="ref" data-i18n="i23">Art. 13</span><div><h3 data-i18n="i24">Security has to be on paper</h3><p data-i18n="i25">Risk assessment, technical documentation, a list of every software component. If it isn't written down, for the regulator it doesn't exist.</p></div></div>
+<div class="row rv"><span class="ref" data-i18n="i26">Art. 14</span><div><h3 data-i18n="i27">24 hours, starting now</h3><p data-i18n="i28">An exploited vulnerability or a severe incident has to reach ENISA within a day. Most small teams have no process for that yet.</p></div></div>
+<div class="row rv"><span class="ref" data-i18n="i29">Market</span><div><h3 data-i18n="i30">Specialists are expensive and busy</h3><p data-i18n="i31">Consultants quote thousands of euros and months of waiting. Free tools exist, but someone on your team still has to learn the regulation.</p></div></div>
+</div>
 </section>
-
 <div class="spacer"></div>
-
-<section class="col" id="documents" aria-labelledby="what">
-  <p class="h-sec rv">02 — What you get</p>
-  <h2 class="t-sec rv" id="what">One folder with every document.</h2>
-  <p class="lead rv">Each document mapped to the article that requires it, ready for market surveillance.</p>
-
-  <div class="stack rv" id="stack">
-    <div class="stack-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>cra-file / your-product</span><span class="num">8 files</span></div>
-    <div class="doc-item"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="nm">Product classification<span class="ds">Default, important or critical, and whether you can self-assess</span></span><span class="tag">Annex III–IV</span></div>
-    <div class="doc-item"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="nm">Cybersecurity risk assessment<span class="ds">Built from your architecture and threat model</span></span><span class="tag">Art. 13</span></div>
-    <div class="doc-item"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="nm">SBOM<span class="ds">Machine-readable component list generated from your code</span></span><span class="tag">Annex I</span></div>
-    <div class="doc-item"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="nm">Vulnerability disclosure policy<span class="ds">Public policy, contact point and security.txt</span></span><span class="tag">Annex I</span></div>
-    <div class="doc-item"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="nm">24 h / 72 h reporting playbook<span class="ds">Who does what when an exploit hits, with ENISA report drafts</span></span><span class="tag">Art. 14</span></div>
-    <div class="doc-item"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="nm">Technical documentation<span class="ds">Structured as Annex VII asks</span></span><span class="tag">Art. 31</span></div>
-    <div class="doc-item"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="nm">User information<span class="ds">Security instructions and support-period statement</span></span><span class="tag">Annex II</span></div>
-    <div class="doc-item"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="nm">EU declaration of conformity<span class="ds">Template, ready for you to sign</span></span><span class="tag">Annex V</span></div>
-  </div>
+<section aria-labelledby="what" class="col" id="documents">
+<p class="h-sec rv" data-i18n="i32">02 — What you get</p>
+<h2 class="t-sec rv" data-i18n="i33" id="what">One folder with every document.</h2>
+<p class="lead rv" data-i18n="i34">Each document mapped to the article that requires it, ready for market surveillance.</p>
+<div class="stack rv" id="stack">
+<div class="stack-head" data-i18n="i35"><span aria-hidden="true" class="dots"><i></i><i></i><i></i></span><span>cra-file / your-product</span><span class="num">8 files</span></div>
+<div class="doc-item"><span aria-hidden="true" class="chk"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" viewbox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="nm" data-i18n="i36">Product classification<span class="ds">Default, important or critical, and whether you can self-assess</span></span><span class="tag" data-i18n="i37">Annex III–IV</span></div>
+<div class="doc-item"><span aria-hidden="true" class="chk"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" viewbox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="nm" data-i18n="i38">Cybersecurity risk assessment<span class="ds">Built from your architecture and threat model</span></span><span class="tag" data-i18n="i39">Art. 13</span></div>
+<div class="doc-item"><span aria-hidden="true" class="chk"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" viewbox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="nm" data-i18n="i40">SBOM<span class="ds">Machine-readable component list generated from your code</span></span><span class="tag" data-i18n="i41">Annex I</span></div>
+<div class="doc-item"><span aria-hidden="true" class="chk"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" viewbox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="nm" data-i18n="i42">Vulnerability disclosure policy<span class="ds">Public policy, contact point and security.txt</span></span><span class="tag" data-i18n="i43">Annex I</span></div>
+<div class="doc-item"><span aria-hidden="true" class="chk"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" viewbox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="nm" data-i18n="i44">24 h / 72 h reporting playbook<span class="ds">Who does what when an exploit hits, with ENISA report drafts</span></span><span class="tag" data-i18n="i45">Art. 14</span></div>
+<div class="doc-item"><span aria-hidden="true" class="chk"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" viewbox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="nm" data-i18n="i46">Technical documentation<span class="ds">Structured as Annex VII asks</span></span><span class="tag" data-i18n="i47">Art. 31</span></div>
+<div class="doc-item"><span aria-hidden="true" class="chk"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" viewbox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="nm" data-i18n="i48">User information<span class="ds">Security instructions and support-period statement</span></span><span class="tag" data-i18n="i49">Annex II</span></div>
+<div class="doc-item"><span aria-hidden="true" class="chk"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" viewbox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="nm" data-i18n="i50">EU declaration of conformity<span class="ds">Template, ready for you to sign</span></span><span class="tag" data-i18n="i51">Annex V</span></div>
+</div>
 </section>
-
 <div class="spacer"></div>
-
-<section class="col" id="pricing" aria-labelledby="price-h">
-  <p class="h-sec rv">03 — Pricing</p>
-  <h2 class="t-sec rv" id="price-h">Fixed prices, per product.</h2>
-  <p class="lead rv">We write it for you, or you fill in our templates yourself. Services: 50% upfront, 50% on delivery. No hourly billing.</p>
-
-  <div class="plans rv">
-    <h3 class="plans-h">Done for you <span>We write the documents, you review and sign</span></h3>
-    <div class="plan-group" id="g1">
-      <div class="plan feat">
-        <div class="nm">Full package <span class="badge">First client free</span></div>
-        <div class="pr num">€0<s>€1,990</s></div>
-        <p class="ds">All eight documents. Our first client pays nothing in exchange for a review we can publish. The next two pay €990.</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Every document in the folder above</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Two rounds of revisions</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Help with the SECURE grant application</li>
-        </ul>
-        <div class="foot"><span>7 days</span><a class="btn sm dark" href="#check" data-plan="Full package">Start</a></div>
-      </div>
-      <div class="plan">
-        <div class="nm">Scope check</div>
-        <div class="pr num">€290</div>
-        <p class="ds">Find out exactly what you need before committing.</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Product class</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gap list and plan to Dec 2027</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Credited if you order the package</li>
-        </ul>
-        <div class="foot"><span>2 days</span><a class="btn sm" href="#check" data-plan="Scope check (€290)">Start</a></div>
-      </div>
-    </div>
-    <h3 class="plans-h">Do it yourself <span>Our templates, you fill them in</span></h3>
-    <div class="plan-group" id="g3">
-      <div class="plan">
-        <div class="nm">Template kit</div>
-        <div class="pr num">€79</div>
-        <p class="ds">The same templates we use, for teams that prefer to do it themselves.</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>7 editable templates (Word and Google Docs)</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Fill-in notes for every section</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Reporting playbook and security.txt</li>
-        </ul>
-        <div class="foot"><span>By email, 1 working day</span><a class="btn sm" href="#check" data-plan="Template kit (€79)">Order</a></div>
-      </div>
-      <div class="plan">
-        <div class="nm">Kit + review</div>
-        <div class="pr num">€249</div>
-        <p class="ds">You fill in the templates, we check them once and send written comments.</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Everything in the template kit</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>One written review of your drafts</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Upgrade to the full package at any time, price credited</li>
-        </ul>
-        <div class="foot"><span>Review in 3 days</span><a class="btn sm" href="#check" data-plan="Kit + review (€249)">Order</a></div>
-      </div>
-    </div>
-    <h3 class="plans-h">Add-ons <span>For the duty that already applies, and after delivery</span></h3>
-    <div class="plan-group" id="g2">
-      <div class="plan">
-        <div class="nm">Reporting kit</div>
-        <div class="pr num">€690</div>
-        <p class="ds">Only what Art. 14 needs, the duty that already applies.</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>24 h / 72 h playbook</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Disclosure policy and security.txt</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>ENISA report drafts</li>
-        </ul>
-        <div class="foot"><span>3 days</span><a class="btn sm" href="#check" data-plan="Reporting kit (€690)">Start</a></div>
-      </div>
-      <div class="plan">
-        <div class="nm">Ongoing support</div>
-        <div class="pr num">€190<small>/month</small></div>
-        <p class="ds">Documents must stay current for the whole support period.</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Monthly SBOM refresh</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Vulnerability monitoring</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Document updates</li>
-        </ul>
-        <div class="foot"><span>Cancel any month</span><a class="btn sm" href="#check" data-plan="Ongoing support (€190/month)">Start</a></div>
-      </div>
-    </div>
-  </div>
-  <p class="note-s">Templates are paid upfront; we send an invoice by email. Prices exclude VAT where applicable.</p>
-
-  <div class="grant rv">
-    <div><h3>The EU pays half, until 11 December</h3><p>SECURE co-funds 50% of CRA work, up to €30,000, for SMEs registered in the EU or EEA. With the full package we prepare the application for free.</p></div>
-    <a class="btn" href="#check">Check eligibility</a>
-  </div>
+<section aria-labelledby="price-h" class="col" id="pricing">
+<p class="h-sec rv" data-i18n="i52">03 — Pricing</p>
+<h2 class="t-sec rv" data-i18n="i53" id="price-h">Fixed prices, per product.</h2>
+<p class="lead rv" data-i18n="i54">We write it for you, or you fill in our templates yourself. Services: 50% upfront, 50% on delivery. No hourly billing.</p>
+<div class="plans rv">
+<h3 class="plans-h" data-i18n="i55">Done for you <span>We write the documents, you review and sign</span></h3>
+<div class="plan-group" id="g1">
+<div class="plan feat">
+<div class="nm" data-i18n="i56">Full package <span class="badge">First client free</span></div>
+<div class="pr num">€0<s>€1,990</s></div>
+<p class="ds" data-i18n="i57">All eight documents. Our first client pays nothing in exchange for a review we can publish. The next two pay €990.</p>
+<ul>
+<li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span data-i18n="i58">Every document in the folder above</span></li>
+<li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span data-i18n="i59">Two rounds of revisions</span></li>
+<li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span data-i18n="i60">Help with the SECURE grant application</span></li>
+</ul>
+<div class="foot" data-i18n="i61"><span>7 days</span><a class="btn sm dark" data-plan="Full package" href="#check">Start</a></div>
+</div>
+<div class="plan">
+<div class="nm" data-i18n="i62">Scope check</div>
+<div class="pr num">€290</div>
+<p class="ds" data-i18n="i63">Find out exactly what you need before committing.</p>
+<ul>
+<li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span data-i18n="i64">Product class</span></li>
+<li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span data-i18n="i65">Gap list and plan to Dec 2027</span></li>
+<li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span data-i18n="i66">Credited if you order the package</span></li>
+</ul>
+<div class="foot" data-i18n="i67"><span>2 days</span><a class="btn sm" data-plan="Scope check (€290)" href="#check">Start</a></div>
+</div>
+</div>
+<h3 class="plans-h" data-i18n="i68">Do it yourself <span>Our templates, you fill them in</span></h3>
+<div class="plan-group" id="g3">
+<div class="plan">
+<div class="nm" data-i18n="i69">Template kit</div>
+<div class="pr num">€79</div>
+<p class="ds" data-i18n="i70">The same templates we use, for teams that prefer to do it themselves.</p>
+<ul>
+<li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span data-i18n="i71">7 editable templates (Word and Google Docs)</span></li>
+<li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span data-i18n="i72">Fill-in notes for every section</span></li>
+<li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span data-i18n="i73">Reporting playbook and security.txt</span></li>
+</ul>
+<div class="foot" data-i18n="i74"><span>By email, 1 working day</span><a class="btn sm" data-plan="Template kit (€79)" href="#check">Order</a></div>
+</div>
+<div class="plan">
+<div class="nm" data-i18n="i75">Kit + review</div>
+<div class="pr num">€249</div>
+<p class="ds" data-i18n="i76">You fill in the templates, we check them once and send written comments.</p>
+<ul>
+<li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span data-i18n="i77">Everything in the template kit</span></li>
+<li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span data-i18n="i78">One written review of your drafts</span></li>
+<li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span data-i18n="i79">Upgrade to the full package at any time, price credited</span></li>
+</ul>
+<div class="foot" data-i18n="i80"><span>Review in 3 days</span><a class="btn sm" data-plan="Kit + review (€249)" href="#check">Order</a></div>
+</div>
+</div>
+<h3 class="plans-h" data-i18n="i81">Add-ons <span>For the duty that already applies, and after delivery</span></h3>
+<div class="plan-group" id="g2">
+<div class="plan">
+<div class="nm" data-i18n="i82">Reporting kit</div>
+<div class="pr num">€690</div>
+<p class="ds" data-i18n="i83">Only what Art. 14 needs, the duty that already applies.</p>
+<ul>
+<li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span data-i18n="i84">24 h / 72 h playbook</span></li>
+<li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span data-i18n="i85">Disclosure policy and security.txt</span></li>
+<li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span data-i18n="i86">ENISA report drafts</span></li>
+</ul>
+<div class="foot" data-i18n="i87"><span>3 days</span><a class="btn sm" data-plan="Reporting kit (€690)" href="#check">Start</a></div>
+</div>
+<div class="plan">
+<div class="nm" data-i18n="i88">Ongoing support</div>
+<div class="pr num" data-i18n="i89">€190<small>/month</small></div>
+<p class="ds" data-i18n="i90">Documents must stay current for the whole support period.</p>
+<ul>
+<li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span data-i18n="i91">Monthly SBOM refresh</span></li>
+<li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span data-i18n="i92">Vulnerability monitoring</span></li>
+<li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span data-i18n="i93">Document updates</span></li>
+</ul>
+<div class="foot" data-i18n="i94"><span>Cancel any month</span><a class="btn sm" data-plan="Ongoing support (€190/month)" href="#check">Start</a></div>
+</div>
+</div>
+</div>
+<p class="note-s" data-i18n="i95">Templates are paid upfront; we send an invoice by email. Prices exclude VAT where applicable.</p>
+<div class="grant rv">
+<div><h3 data-i18n="i96">The EU pays half, until 11 December</h3><p data-i18n="i97">SECURE co-funds 50% of CRA work, up to €30,000, for SMEs registered in the EU or EEA. With the full package we prepare the application for free.</p></div>
+<a class="btn" data-i18n="i98" href="#check">Check eligibility</a>
+</div>
 </section>
-
 <div class="spacer"></div>
-
-<section class="col" aria-labelledby="how-h">
-  <p class="h-sec rv">04 — How it works</p>
-  <h2 class="t-sec rv" id="how-h">Three steps, zero calls.</h2>
-  <ol class="steps">
-    <li class="rv"><span class="n">1</span><div><h3>Describe your product</h3><p>Fill in the short form below. We reply with whether CRA applies and your product class.</p><span class="when">Free · 1 working day</span></div></li>
-    <li class="rv"><span class="n">2</span><div><h3>Answer one questionnaire</h3><p>Architecture, components, update process. Read-only repository access for the SBOM if you like.</p><span class="when">About 2 hours of your time</span></div></li>
-    <li class="rv"><span class="n">3</span><div><h3>Receive the folder</h3><p>You review, we revise twice, you approve and sign the declaration yourself.</p><span class="when">7 days</span></div></li>
-  </ol>
+<section aria-labelledby="how-h" class="col">
+<p class="h-sec rv" data-i18n="i99">04 — How it works</p>
+<h2 class="t-sec rv" data-i18n="i100" id="how-h">Three steps, zero calls.</h2>
+<ol class="steps">
+<li class="rv"><span class="n">1</span><div><h3 data-i18n="i101">Describe your product</h3><p data-i18n="i102">Fill in the short form below. We reply with whether CRA applies and your product class.</p><span class="when" data-i18n="i103">Free · 1 working day</span></div></li>
+<li class="rv"><span class="n">2</span><div><h3 data-i18n="i104">Answer one questionnaire</h3><p data-i18n="i105">Architecture, components, update process. Read-only repository access for the SBOM if you like.</p><span class="when" data-i18n="i106">About 2 hours of your time</span></div></li>
+<li class="rv"><span class="n">3</span><div><h3 data-i18n="i107">Receive the folder</h3><p data-i18n="i108">You review, we revise twice, you approve and sign the declaration yourself.</p><span class="when" data-i18n="i109">7 days</span></div></li>
+</ol>
 </section>
-
 <div class="spacer"></div>
-
-<section class="col" id="check" aria-labelledby="check-h">
-  <p class="h-sec rv">05 — Start here</p>
-  <h2 class="t-sec rv" id="check-h">Free check, or place an order</h2>
-  <p class="lead rv">Tell us what you make. Within one working day you get an email saying whether CRA applies and what you'd need. For paid options we reply with an invoice, and work starts once it's paid. Or write to <a href="mailto:cradesk@gmail.com">cradesk@gmail.com</a>.</p>
-  <div class="form-card rv">
-    <form class="f" id="check-form" novalidate>
-      <label>What do you need?<select name="plan">
-        <option>Free written check</option>
-        <option>Scope check (€290)</option>
-        <option>Full package</option>
-        <option>Template kit (€79)</option>
-        <option>Kit + review (€249)</option>
-        <option>Reporting kit (€690)</option>
-        <option>Ongoing support (€190/month)</option>
-        <option>Not sure yet</option>
-      </select></label>
-      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-      <div class="two">
-        <label>Company<input name="company" type="text" autocomplete="organization" required placeholder="Acme Devices"></label>
-        <label>Work email<input name="email" type="email" autocomplete="email" required placeholder="you@company.com"></label>
-      </div>
-      <label>Product and what it connects to<textarea name="product" required placeholder="Smart door lock, Bluetooth and Wi-Fi, iOS/Android app, cloud backend"></textarea></label>
-      <div class="two">
-        <label>Where do you sell?<select name="market"><option>EU only</option><option>EU and elsewhere</option><option>Planning to enter the EU</option><option>Not sure</option></select></label>
-        <label>Team size<select name="size"><option>1–10</option><option>11–50</option><option>51–250</option><option>250+</option></select></label>
-      </div>
-      <div class="act">
-        <small>Goes straight to our inbox. No account, no newsletter.</small>
-        <button class="btn dark" type="submit">Send request <span class="k" aria-hidden="true">⌘↵</span></button>
-      </div>
-    </form>
-  </div>
+<section aria-labelledby="check-h" class="col" id="check">
+<p class="h-sec rv" data-i18n="i110">05 — Start here</p>
+<h2 class="t-sec rv" data-i18n="i111" id="check-h">Free check, or place an order</h2>
+<p class="lead rv" data-i18n="i112">Tell us what you make. Within one working day you get an email saying whether CRA applies and what you'd need. For paid options we reply with an invoice, and work starts once it's paid. Or write to <a href="mailto:cradesk@gmail.com">cradesk@gmail.com</a>.</p>
+<div class="form-card rv">
+<form class="f" id="check-form" novalidate="">
+<label><span data-i18n="i113">What do you need?</span><select name="plan">
+<option data-i18n="i114" value="Free written check">Free written check</option>
+<option data-i18n="i115" value="Scope check (€290)">Scope check (€290)</option>
+<option data-i18n="i116" value="Full package">Full package</option>
+<option data-i18n="i117" value="Template kit (€79)">Template kit (€79)</option>
+<option data-i18n="i118" value="Kit + review (€249)">Kit + review (€249)</option>
+<option data-i18n="i119" value="Reporting kit (€690)">Reporting kit (€690)</option>
+<option data-i18n="i120" value="Ongoing support (€190/month)">Ongoing support (€190/month)</option>
+<option data-i18n="i121" value="Not sure yet">Not sure yet</option>
+</select></label>
+<input aria-hidden="true" autocomplete="off" name="_honey" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" tabindex="-1" type="text"/>
+<div class="two">
+<label><span data-i18n="i122">Company</span><input autocomplete="organization" data-i18n-placeholder="i148" name="company" placeholder="Acme Devices" required="" type="text"/></label>
+<label><span data-i18n="i123">Work email</span><input autocomplete="email" data-i18n-placeholder="i149" name="email" placeholder="you@company.com" required="" type="email"/></label>
+</div>
+<label><span data-i18n="i124">Product and what it connects to</span><textarea data-i18n-placeholder="i150" name="product" placeholder="Smart door lock, Bluetooth and Wi-Fi, iOS/Android app, cloud backend" required=""></textarea></label>
+<div class="two">
+<label><span data-i18n="i125">Where do you sell?</span><select name="market"><option data-i18n="i126" value="EU only">EU only</option><option data-i18n="i127" value="EU and elsewhere">EU and elsewhere</option><option data-i18n="i128" value="Planning to enter the EU">Planning to enter the EU</option><option data-i18n="i129" value="Not sure">Not sure</option></select></label>
+<label><span data-i18n="i130">Team size</span><select name="size"><option value="1–10">1–10</option><option value="11–50">11–50</option><option value="51–250">51–250</option><option value="250+">250+</option></select></label>
+</div>
+<div class="act">
+<small data-i18n="i131">Goes straight to our inbox. No account, no newsletter.</small>
+<button class="btn dark" data-i18n="i132" type="submit">Send request <span aria-hidden="true" class="k">⌘↵</span></button>
+</div>
+</form>
+</div>
 </section>
-
 <div class="spacer"></div>
-
-<section class="col" aria-labelledby="faq-h">
-  <p class="h-sec rv">06 — Questions</p>
-  <h2 class="t-sec rv" id="faq-h">Fair questions</h2>
-  <div class="faq rv">
-    <div class="qa"><button aria-expanded="false">Are you certifying my product?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="ans"><div><p>No. We prepare draft documentation based on what you tell us. As the manufacturer you stay responsible for compliance and sign the EU declaration of conformity yourself. That's how the regulation is built.</p></div></div></div>
-    <div class="qa"><button aria-expanded="false">Why is it cheaper than consultants?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="ans"><div><p>We do one thing: the paperwork for small teams whose products can be self-assessed. No test labs, no product redesign, no long meetings. That narrow scope keeps the price fixed.</p></div></div></div>
-    <div class="qa"><button aria-expanded="false">What if my product is "important" or "critical"?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="ans"><div><p>The free check tells you. Products that need a notified body are referred to partners; we can still prepare the documents that body will ask for.</p></div></div></div>
-    <div class="qa"><button aria-expanded="false">Why no calls?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="ans"><div><p>Written answers are faster for both sides, leave a record, and you can forward them to your team. If something is unclear, we ask by email.</p></div></div></div>
-    <div class="qa"><button aria-expanded="false">How do you handle my code and data?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="ans"><div><p>Repository access is optional and read-only, only to generate the SBOM. Your technical details are never published and are deleted after the project on request.</p></div></div></div>
-  </div>
+<section aria-labelledby="faq-h" class="col">
+<p class="h-sec rv" data-i18n="i133">06 — Questions</p>
+<h2 class="t-sec rv" data-i18n="i134" id="faq-h">Fair questions</h2>
+<div class="faq rv">
+<div class="qa"><button aria-expanded="false"><span data-i18n="i135">Are you certifying my product?</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></button><div class="ans"><div><p data-i18n="i136">No. We prepare draft documentation based on what you tell us. As the manufacturer you stay responsible for compliance and sign the EU declaration of conformity yourself. That's how the regulation is built.</p></div></div></div>
+<div class="qa"><button aria-expanded="false"><span data-i18n="i137">Why is it cheaper than consultants?</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></button><div class="ans"><div><p data-i18n="i138">We do one thing: the paperwork for small teams whose products can be self-assessed. No test labs, no product redesign, no long meetings. That narrow scope keeps the price fixed.</p></div></div></div>
+<div class="qa"><button aria-expanded="false"><span data-i18n="i139">What if my product is "important" or "critical"?</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></button><div class="ans"><div><p data-i18n="i140">The free check tells you. Products that need a notified body are referred to partners; we can still prepare the documents that body will ask for.</p></div></div></div>
+<div class="qa"><button aria-expanded="false"><span data-i18n="i141">Why no calls?</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></button><div class="ans"><div><p data-i18n="i142">Written answers are faster for both sides, leave a record, and you can forward them to your team. If something is unclear, we ask by email.</p></div></div></div>
+<div class="qa"><button aria-expanded="false"><span data-i18n="i143">How do you handle my code and data?</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></button><div class="ans"><div><p data-i18n="i144">Repository access is optional and read-only, only to generate the SBOM. Your technical details are never published and are deleted after the project on request.</p></div></div></div>
+</div>
 </section>
-
 </main>
-
 <footer class="foot">
-  <div class="foot-in">
-    <p>CRA Desk prepares draft documentation based on information you provide. Not legal advice, certification or notified-body assessment.</p>
-    <nav aria-label="Footer"><a href="cra.html">Guide</a><a href="legal.html">Legal &amp; privacy</a><a href="mailto:cradesk@gmail.com">cradesk@gmail.com</a></nav>
-  </div>
+<div class="foot-in">
+<p data-i18n="i145">CRA Desk prepares draft documentation based on information you provide. Not legal advice, certification or notified-body assessment.</p>
+<nav aria-label="Footer" data-i18n-aria-label="i152"><a data-i18n="i146" href="cra.html">Guide</a><a data-i18n="i147" href="legal.html">Legal &amp; privacy</a><a href="mailto:cradesk@gmail.com">cradesk@gmail.com</a></nav>
+</div>
 </footer>
-
-<div class="toaster" id="toaster" aria-live="polite"></div>
-<script src="script.js?v=2"></script>
+<div aria-live="polite" class="toaster" id="toaster"></div>
+<script src="script.js?v=3"></script>
 </body>
 </html>
