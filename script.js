@@ -88,6 +88,7 @@
       }
       if (v('_honey')) return; // bots fill the hidden field
       busy = true; btn.disabled = true; btn.style.opacity = '.6';
+      var label = btn.innerHTML; btn.textContent = 'Sending… up to a minute';
       fetch('https://formsubmit.co/ajax/cradesk@gmail.com', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -113,7 +114,7 @@
         .catch(function () {
           toast('Could not send', 'Please email cradesk@gmail.com directly. Sorry about that.', false);
         })
-        .then(function () { busy = false; btn.disabled = false; btn.style.opacity = ''; });
+        .then(function () { busy = false; btn.disabled = false; btn.style.opacity = ''; btn.innerHTML = label; });
     };
     // Plan buttons in pricing preselect the request type
     document.querySelectorAll('[data-plan]').forEach(function (a) {
