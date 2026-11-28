@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23171717'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23E5484D'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -105,15 +105,9 @@
   <h2 class="t-sec rv" id="price-h">Fixed prices, per product.</h2>
   <p class="lead rv">We write it for you, or you fill in our templates yourself. Services: 50% upfront, 50% on delivery. No hourly billing.</p>
 
-  <div class="tabs rv" role="tablist" aria-label="Pricing">
-    <span class="pill" aria-hidden="true"></span>
-    <button role="tab" aria-selected="true" aria-controls="g1" id="t1">Done for you</button>
-    <button role="tab" aria-selected="false" aria-controls="g3" id="t3" tabindex="-1">DIY templates</button>
-    <button role="tab" aria-selected="false" aria-controls="g2" id="t2" tabindex="-1">Add-ons</button>
-  </div>
-
   <div class="plans rv">
-    <div class="plan-group" id="g1" role="tabpanel" aria-labelledby="t1">
+    <h3 class="plans-h">Done for you <span>We write the documents, you review and sign</span></h3>
+    <div class="plan-group" id="g1">
       <div class="plan feat">
         <div class="nm">Full package <span class="badge">First client free</span></div>
         <div class="pr num">€0<s>€1,990</s></div>
@@ -123,7 +117,7 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Two rounds of revisions</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Help with the SECURE grant application</li>
         </ul>
-        <div class="foot"><span>7 days</span><a class="btn sm dark" href="#check">Start</a></div>
+        <div class="foot"><span>7 days</span><a class="btn sm dark" href="#check" data-plan="Full package">Start</a></div>
       </div>
       <div class="plan">
         <div class="nm">Scope check</div>
@@ -134,10 +128,11 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gap list and plan to Dec 2027</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Credited if you order the package</li>
         </ul>
-        <div class="foot"><span>2 days</span><a class="btn sm" href="#check">Start</a></div>
+        <div class="foot"><span>2 days</span><a class="btn sm" href="#check" data-plan="Scope check (€290)">Start</a></div>
       </div>
     </div>
-    <div class="plan-group" id="g3" role="tabpanel" aria-labelledby="t3" hidden>
+    <h3 class="plans-h">Do it yourself <span>Our templates, you fill them in</span></h3>
+    <div class="plan-group" id="g3">
       <div class="plan">
         <div class="nm">Template kit</div>
         <div class="pr num">€79</div>
@@ -147,7 +142,7 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Fill-in notes for every section</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Reporting playbook and security.txt</li>
         </ul>
-        <div class="foot"><span>By email, 1 working day</span><a class="btn sm" href="mailto:cradesk@gmail.com?subject=Template%20kit%20order">Order</a></div>
+        <div class="foot"><span>By email, 1 working day</span><a class="btn sm" href="#check" data-plan="Template kit (€79)">Order</a></div>
       </div>
       <div class="plan">
         <div class="nm">Kit + review</div>
@@ -158,10 +153,11 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>One written review of your drafts</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Upgrade to the full package at any time, price credited</li>
         </ul>
-        <div class="foot"><span>Review in 3 days</span><a class="btn sm" href="mailto:cradesk@gmail.com?subject=Kit%20%2B%20review%20order">Order</a></div>
+        <div class="foot"><span>Review in 3 days</span><a class="btn sm" href="#check" data-plan="Kit + review (€249)">Order</a></div>
       </div>
     </div>
-    <div class="plan-group" id="g2" role="tabpanel" aria-labelledby="t2" hidden>
+    <h3 class="plans-h">Add-ons <span>For the duty that already applies, and after delivery</span></h3>
+    <div class="plan-group" id="g2">
       <div class="plan">
         <div class="nm">Reporting kit</div>
         <div class="pr num">€690</div>
@@ -171,7 +167,7 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Disclosure policy and security.txt</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>ENISA report drafts</li>
         </ul>
-        <div class="foot"><span>3 days</span><a class="btn sm" href="#check">Start</a></div>
+        <div class="foot"><span>3 days</span><a class="btn sm" href="#check" data-plan="Reporting kit (€690)">Start</a></div>
       </div>
       <div class="plan">
         <div class="nm">Ongoing support</div>
@@ -182,7 +178,7 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Vulnerability monitoring</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Document updates</li>
         </ul>
-        <div class="foot"><span>Cancel any month</span><a class="btn sm" href="#check">Start</a></div>
+        <div class="foot"><span>Cancel any month</span><a class="btn sm" href="#check" data-plan="Ongoing support (€190/month)">Start</a></div>
       </div>
     </div>
   </div>
@@ -210,10 +206,21 @@
 
 <section class="col" id="check" aria-labelledby="check-h">
   <p class="h-sec rv">05 — Start here</p>
-  <h2 class="t-sec rv" id="check-h">Free written check</h2>
-  <p class="lead rv">Tell us what you make. Within one working day you get an email saying whether CRA applies and what you'd need. Or write to <a href="mailto:cradesk@gmail.com">cradesk@gmail.com</a>.</p>
+  <h2 class="t-sec rv" id="check-h">Free check, or place an order</h2>
+  <p class="lead rv">Tell us what you make. Within one working day you get an email saying whether CRA applies and what you'd need. For paid options we reply with an invoice, and work starts once it's paid. Or write to <a href="mailto:cradesk@gmail.com">cradesk@gmail.com</a>.</p>
   <div class="form-card rv">
     <form class="f" id="check-form" novalidate>
+      <label>What do you need?<select name="plan">
+        <option>Free written check</option>
+        <option>Scope check (€290)</option>
+        <option>Full package</option>
+        <option>Template kit (€79)</option>
+        <option>Kit + review (€249)</option>
+        <option>Reporting kit (€690)</option>
+        <option>Ongoing support (€190/month)</option>
+        <option>Not sure yet</option>
+      </select></label>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <div class="two">
         <label>Company<input name="company" type="text" autocomplete="organization" required placeholder="Acme Devices"></label>
         <label>Work email<input name="email" type="email" autocomplete="email" required placeholder="you@company.com"></label>
@@ -224,7 +231,7 @@
         <label>Team size<select name="size"><option>1–10</option><option>11–50</option><option>51–250</option><option>250+</option></select></label>
       </div>
       <div class="act">
-        <small>Opens your email app with the message ready to send.</small>
+        <small>Goes straight to our inbox. No account, no newsletter.</small>
         <button class="btn dark" type="submit">Send request <span class="k" aria-hidden="true">⌘↵</span></button>
       </div>
     </form>
@@ -255,6 +262,6 @@
 </footer>
 
 <div class="toaster" id="toaster" aria-live="polite"></div>
-<script src="script.js"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>

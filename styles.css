@@ -160,6 +160,9 @@ hr.sep{border:0;border-top:1px solid var(--border);margin:0}
 .plan li svg{flex:0 0 14px;width:14px;height:14px;margin-top:4px;color:var(--text)}
 .plan .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--text-3)}
 .plan-group{display:contents}
+.plans-h{grid-column:1/-1;margin:22px 0 2px;font-size:15px;font-weight:600;letter-spacing:-.01em;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.plans-h:first-child{margin-top:6px}
+.plans-h span{font-size:13px;font-weight:400;color:var(--text-3)}
 .plan-group[hidden]{display:none}
 @media (max-width:640px){.plans{grid-template-columns:1fr}}
 .note-s{font-size:13px;color:var(--text-3);margin:14px 0 0}

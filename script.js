@@ -70,10 +70,13 @@
     setTimeout(function () { t.classList.add('hide'); setTimeout(function () { t.remove(); }, 400); }, 4200);
   }
 
-  // Free check form -> prepared email
+  // Free check / order form -> sent to our inbox via FormSubmit (no backend of our own)
   var form = document.getElementById('check-form');
   if (form) {
+    var btn = form.querySelector('button[type=submit]');
+    var busy = false;
     var send = function () {
+      if (busy) return;
       var v = function (n) { return (form.elements[n].value || '').trim(); };
       var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'));
       if (!v('company') || !emailOk || !v('product')) {
@@ -83,12 +86,39 @@
         toast('A few fields are missing', 'Company, a valid work email and the product are needed.', false);
         return;
       }
-      var body = 'Company: ' + v('company') + '\nEmail: ' + v('email') + '\nMarket: ' + v('market') +
-        '\nTeam size: ' + v('size') + '\n\nProduct:\n' + v('product') + '\n';
-      window.location.href = 'mailto:cradesk@gmail.com?subject=' +
-        encodeURIComponent('Free CRA check: ' + v('company')) + '&body=' + encodeURIComponent(body);
-      toast('Draft ready in your email app', 'Press send there. We reply within one working day.', true);
+      if (v('_honey')) return; // bots fill the hidden field
+      busy = true; btn.disabled = true; btn.style.opacity = '.6';
+      fetch('https://formsubmit.co/ajax/cradesk@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: v('plan') + ': ' + v('company'),
+          _replyto: v('email'),
+          _template: 'table',
+          _captcha: 'false',
+          Request: v('plan'),
+          Company: v('company'),
+          Email: v('email'),
+          Market: v('market'),
+          'Team size': v('size'),
+          Product: v('product')
+        })
+      }).then(function (r) { return r.json().catch(function () { return {}; }); })
+        .then(function (d) {
+          if (d && (d.success === true || d.success === 'true')) {
+            form.reset(); form.classList.remove('err');
+            toast('Request received', 'We reply within one working day from cradesk@gmail.com.', true);
+          } else { throw new Error('rejected'); }
+        })
+        .catch(function () {
+          toast('Could not send', 'Please email cradesk@gmail.com directly. Sorry about that.', false);
+        })
+        .then(function () { busy = false; btn.disabled = false; btn.style.opacity = ''; });
     };
+    // Plan buttons in pricing preselect the request type
+    document.querySelectorAll('[data-plan]').forEach(function (a) {
+      a.addEventListener('click', function () { form.elements.plan.value = a.dataset.plan; });
+    });
     form.addEventListener('submit', function (e) { e.preventDefault(); send(); });
     form.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); send(); }
