@@ -286,3 +286,13 @@ html.i18n-wait body{visibility:hidden}
 @media (max-width:640px){.lang{max-width:64px;padding-right:20px}}
 @media (max-width:560px){.links .hide-m{display:none}}
 @media (max-width:420px){.links .btn.sm{display:none}}
+
+/* security.txt generator */
+.gen-out{display:grid;gap:14px;margin-top:20px}
+.gen-out[hidden]{display:none}
+.gen-file{background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.gen-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px 10px 16px;border-bottom:1px solid var(--border);background:var(--bg-2);font-size:13px;color:var(--text-2)}
+.gen-head b{color:var(--text);font-weight:500}
+.gen-btns{display:flex;gap:6px}
+.gen-file pre{margin:0;padding:14px 16px;font-family:var(--mono);font-size:12.5px;line-height:1.6;color:var(--text);white-space:pre-wrap;word-break:break-word;max-height:420px;overflow:auto}
+.prose code,.gen-head code{font-family:var(--mono);font-size:.88em;background:var(--bg-2);border:1px solid var(--border);border-radius:5px;padding:1px 5px}
