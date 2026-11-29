@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<script>
+window.CRA_LANGS={en:'English',uk:'Українська',pl:'Polski',cs:'Čeština',sk:'Slovenčina',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',nl:'Nederlands',pt:'Português',ro:'Română',hu:'Magyar',lt:'Lietuvių',lv:'Latviešu',et:'Eesti',fi:'Suomi',sv:'Svenska',da:'Dansk',bg:'Български',hr:'Hrvatski',sl:'Slovenščina',el:'Ελληνικά'};
+(function(){var d=document.documentElement,L=window.CRA_LANGS,g=function(k){try{return localStorage.getItem(k)}catch(e){return null}};
+d.dataset.theme=g('theme')==='dark'?'dark':'light';
+var c=g('lang');
+if(!L[c]){c=null;var n=navigator.languages||[navigator.language||''];
+for(var i=0;i<n.length&&!c;i++){var b=(n[i]||'').toLowerCase().split('-')[0];if(b==='ua')b='uk';if(b==='nb'||b==='no')b=null;if(b&&b!=='en'&&L[b])c=b;}
+if(!c){var z={Kiev:'uk',Kyiv:'uk',Uzhgorod:'uk',Zaporozhye:'uk',Simferopol:'uk',Warsaw:'pl',Prague:'cs',Bratislava:'sk',Berlin:'de',Busingen:'de',Vienna:'de',Zurich:'de',Vaduz:'de',Paris:'fr',Luxembourg:'fr',Monaco:'fr',Brussels:'nl',Madrid:'es',Rome:'it',Amsterdam:'nl',Lisbon:'pt',Bucharest:'ro',Chisinau:'ro',Budapest:'hu',Vilnius:'lt',Riga:'lv',Tallinn:'et',Helsinki:'fi',Stockholm:'sv',Copenhagen:'da',Sofia:'bg',Zagreb:'hr',Ljubljana:'sl',Athens:'el',Nicosia:'el',Famagusta:'el'};
+try{var t=Intl.DateTimeFormat().resolvedOptions().timeZone||'';c=z[t.split('/').pop()]||null;if(!L[c])c=null}catch(e){}}}
+c=c||'en';window.CRA_LANG=c;d.lang=c;if(c!=='en'){d.classList.add('i18n-wait');setTimeout(function(){d.classList.remove('i18n-wait')},2500)}})();
+</script>
+
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Free SBOM checker for the Cyber Resilience Act · CRA Desk</title>
+<link href="https://cradesk-ship-it.github.io/sbom-check.html" rel="canonical"/>
+<meta content="Check your CycloneDX or SPDX SBOM for missing fields before the CRA asks: supplier, version, hash, licence, purl, dependencies. Free, runs in your browser, nothing is uploaded." name="description"/>
+<meta content="#FCFCFC" name="theme-color"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="styles.css?v=5" rel="stylesheet"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23171717'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23E5484D'/%3E%3C/svg%3E" rel="icon"/>
+<style>
+.sb-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1.5px dashed var(--border);border-radius:14px;padding:28px 16px;text-align:center;background:var(--bg-2);transition:border-color .15s,background-color .15s}
+.sb-drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.sb-drop p{margin:0;color:var(--text-2);font-size:14px}
+.sb-drop input{max-width:100%}
+#sb-text{width:100%;min-height:120px;font-family:var(--mono);font-size:12px;box-sizing:border-box}
+.sb-err{margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--accent-soft);color:var(--text);font-size:14px}
+#sb-result h3{font-size:15px;margin:22px 0 8px}
+.sb-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sb-sum div{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
+.sb-sum b{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em}
+.sb-sum span{font-size:12px;color:var(--text-3)}
+.sb-list{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.sb-list li{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.sb-list small{display:block;color:var(--text-3);font-size:13px}
+.sb-ic{flex:none;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;color:#fff;background:var(--ok);margin-top:2px}
+.sb-list li.no .sb-ic{background:var(--accent)}
+.sb-bars{display:grid;gap:8px}
+.sb-bar{display:grid;grid-template-columns:minmax(120px,170px) 1fr auto;gap:10px;align-items:center;font-size:13px}
+.sb-bar i{height:6px;background:var(--bg-2);border-radius:6px;overflow:hidden}
+.sb-bar em{display:block;height:100%;background:var(--accent);border-radius:6px}
+.sb-bar em.full{background:var(--ok)}
+.sb-bar code{font-size:12px;color:var(--text-3)}
+.sb-table{overflow-x:auto;border:1px solid var(--border);border-radius:12px}
+.sb-table table{width:100%;border-collapse:collapse;font-size:13px}
+.sb-table th,.sb-table td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+.sb-table th{background:var(--bg-2);font-weight:500}
+.sb-good{color:var(--ok)}
+@media (max-width:520px){.sb-bar{grid-template-columns:1fr auto}.sb-bar i{grid-column:1/-1;grid-row:2}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "SBOM checker for the Cyber Resilience Act", "description": "Checks CycloneDX and SPDX SBOM files for missing fields based on BSI TR-03183-2.", "url": "https://cradesk-ship-it.github.io/sbom-check.html", "applicationCategory": "SecurityApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "CRA Desk", "url": "https://cradesk-ship-it.github.io/"}}</script>
+</head>
+<body>
+<a class="skip" data-i18n="g1" href="#main">Skip to content</a>
+<header class="top" id="top">
+<div class="top-in">
+<a class="brand" href="index.html"><i aria-hidden="true"></i>CRA Desk</a>
+<nav aria-label="Main" class="links" data-i18n-aria-label="g63">
+<a class="hide-s" data-i18n="g2" href="index.html#documents">Documents</a>
+<a class="hide-s" data-i18n="g3" href="index.html#pricing">Pricing</a>
+<a class="hide-m" data-i18n="g4" href="cra.html">Guide</a>
+<a class="btn sm dark" data-i18n="g5" href="index.html#check">Free check</a>
+</nav>
+<div class="tools"><select id="lang" class="lang" aria-label="Language" data-i18n-aria-label="j13"></select><button id="theme" class="theme-btn" type="button" aria-label="Switch to dark theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div>
+</div>
+</header>
+<main class="col" id="main">
+<header class="page-head">
+<span class="eyebrow rv"><b>Free tool</b> Runs in your browser, nothing is uploaded</span>
+<h1 class="rv">SBOM checker for the Cyber Resilience Act</h1>
+<p class="lead rv">Drop in your SBOM and see which fields are missing before a customer or an authority asks for it. Reads CycloneDX JSON and SPDX 2.x JSON. Checks follow the German BSI guideline TR-03183-2, the most detailed public list of what a CRA-ready SBOM should hold.</p>
+</header>
+<div class="form-card rv">
+<div class="f">
+<div class="sb-drop" id="sb-drop">
+<p><b>Drop an SBOM file here</b> or choose one</p>
+<input accept=".json,application/json" id="sb-file" type="file"/>
+<p style="font-size:12px;color:var(--text-3)">The file is read by this page only. It never leaves your computer.</p>
+</div>
+<label><span>Or paste the JSON</span><textarea id="sb-text" placeholder='{"bomFormat": "CycloneDX", ...}' spellcheck="false"></textarea></label>
+<div class="act">
+<button class="btn sm" id="sb-demo" type="button">Try an example</button>
+<button class="btn dark" id="sb-run" type="button">Check SBOM</button>
+</div>
+<div class="sb-err" hidden="" id="sb-err" role="alert"></div>
+</div>
+</div>
+<section class="rv" hidden="" id="sb-result" aria-live="polite"></section>
+<article class="prose">
+<h2 class="rv">What the CRA says about SBOMs</h2>
+<p class="rv">Annex I, Part II of Regulation (EU) 2024/2847 asks manufacturers to identify and document the components in their product, including by drawing up a software bill of materials covering at least the top-level dependencies. The SBOM goes into the technical file. You do not have to publish it, but you must be able to hand it to a market surveillance authority. The obligation applies from 11 December 2027, but you need the SBOM earlier: without it you cannot tell quickly whether a newly exploited vulnerability is in your firmware, and since 11 September 2026 that question has a 24-hour clock.</p>
+<h2 class="rv">What this checker looks at</h2>
+<ul class="rv">
+<li><b>For the document:</b> format and version, when it was made, who made it, which product it describes, and whether there is a dependency graph.</li>
+<li><b>For every component:</b> name, version, supplier or creator, licence, a hash, a unique identifier (purl or CPE) and whether its dependencies are listed.</li>
+</ul>
+<h2 class="rv">How to make an SBOM for free</h2>
+<ul class="rv">
+<li><b>Syft</b> (Anchore) builds a CycloneDX or SPDX file from a source folder, a container or a file system image: <code>syft dir:. -o cyclonedx-json</code>.</li>
+<li><b>cdxgen</b> (OWASP CycloneDX) covers many languages and build systems.</li>
+<li>For Yocto and Zephyr builds, both projects can write an SPDX SBOM during the build. Turn it on in the build configuration.</li>
+<li>Bare-metal C code with vendored libraries usually needs a hand-written list. A spreadsheet converted to CycloneDX is fine.</li>
+</ul>
+<div class="callout rv"><b>SBOM done, what next?</b>The SBOM is one of eight documents the CRA expects for each product. We write the rest from your answers, by email. <a href="index.html#check">Ask for a free check</a> and we reply within one working day.</div>
+<p class="disc">A quick structural check, not a full validation against the CycloneDX or SPDX schema and not legal advice. Field names and requirements can change; check the current BSI TR-03183-2 and ENISA guidance.</p>
+</article>
+</main>
+<footer class="foot">
+<div class="foot-in">
+<p data-i18n="g60">CRA Desk prepares draft documentation based on information you provide. Not legal advice, certification or notified-body assessment.</p>
+<nav aria-label="Footer" data-i18n-aria-label="g65"><a data-i18n="g61" href="index.html">Home</a><a data-i18n="g62" href="legal.html">Legal &amp; privacy</a><a href="security-txt.html">security.txt generator</a><a href="sbom-check.html">SBOM checker</a><a href="art14.html">Article 14 calculator</a><a href="mailto:cradesk@gmail.com">cradesk@gmail.com</a></nav>
+</div>
+</footer>
+<script src="script.js?v=4"></script>
+<script src="sbom.js?v=1"></script>
+</body>
+</html>
