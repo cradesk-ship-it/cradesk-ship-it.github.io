@@ -33,8 +33,9 @@ c=c||'en';window.CRA_LANG=c;d.lang=c;if(c!=='en'){d.classList.add('i18n-wait');s
 <div class="top-in">
 <a class="brand" href="index.html"><i aria-hidden="true"></i>CRA Desk</a>
 <nav aria-label="Main" class="links" data-i18n-aria-label="g63">
-<a class="hide-s" data-i18n="g2" href="index.html#documents">Documents</a>
+<a class="hide-s" href="index.html#services" data-i18n="n1">Services</a>
 <a class="hide-s" data-i18n="g3" href="index.html#pricing">Pricing</a>
+<a class="hide-m" href="index.html#tools" data-i18n="n2">Free tools</a>
 <a class="hide-m" data-i18n="g4" href="cra.html">Guide</a>
 <a class="btn sm dark" data-i18n="g5" href="index.html#check">Free check</a>
 </nav>
@@ -71,7 +72,7 @@ c=c||'en';window.CRA_LANG=c;d.lang=c;if(c!=='en'){d.classList.add('i18n-wait');s
 </div>
 <section class="gen-out rv" hidden="" id="gen-result">
 <div class="gen-file">
-<div class="gen-head"><span><b>security.txt</b> goes to <code>/.well-known/security.txt</code></span><span class="gen-btns"><button class="btn sm" data-copy="out-txt" type="button">Copy</button><button class="btn sm" data-dl="out-txt" data-name="security.txt" type="button">Download</button></span></div>
+<div class="gen-head"><span><b data-i18n="n48">security.txt</b> goes to <code>/.well-known/security.txt</code></span><span class="gen-btns"><button class="btn sm" data-copy="out-txt" type="button">Copy</button><button class="btn sm" data-dl="out-txt" data-name="security.txt" type="button">Download</button></span></div>
 <pre id="out-txt"></pre>
 </div>
 <div class="gen-file">
@@ -82,13 +83,13 @@ c=c||'en';window.CRA_LANG=c;d.lang=c;if(c!=='en'){d.classList.add('i18n-wait');s
 <article class="prose">
 <h2 class="rv">How to publish them</h2>
 <ul class="rv">
-<li>Upload <b>security.txt</b> so it opens at <code>https://your-site/.well-known/security.txt</code>, served over HTTPS as plain text.</li>
+<li>Upload <b data-i18n="n48">security.txt</b> so it opens at <code>https://your-site/.well-known/security.txt</code>, served over HTTPS as plain text.</li>
 <li>Put the <b>policy</b> on a page at <code>/security-policy</code>. If you use another address, change the <code>Policy:</code> line in security.txt to match.</li>
 <li>Use an address that someone reads every day. A report about an exploited bug starts a 24-hour clock for you.</li>
 <li>Set a reminder before the <code>Expires</code> date. An expired file tells researchers nobody is looking.</li>
 </ul>
 <h2 class="rv">Why the CRA cares</h2>
-<p class="rv">Annex I, Part II of Regulation (EU) 2024/2847 requires manufacturers to have a coordinated vulnerability disclosure policy and a contact address for reporting vulnerabilities. Since 11 September 2026, Article 14 also requires you to warn ENISA within 24 hours about any actively exploited vulnerability in your product. These two files are the cheapest part of that. The rest is a risk assessment, an SBOM, technical documentation and a declaration of conformity. The <a href="cra.html">guide</a> lists all of it. To check your SBOM, use the free <a href="sbom-check.html">SBOM checker</a>; to see your reporting deadlines, the <a href="art14.html">Article 14 calculator</a>.</p>
+<p class="rv">Annex I, Part II of Regulation (EU) 2024/2847 requires manufacturers to have a coordinated vulnerability disclosure policy and a contact address for reporting vulnerabilities. Since 11 September 2026, Article 14 also requires you to warn ENISA within 24 hours about any actively exploited vulnerability in your product. These two files are the cheapest part of that. The rest is a risk assessment, an SBOM, technical documentation and a declaration of conformity. The <a href="cra.html">guide</a> lists all of it. To check your SBOM, use the free <a href="sbom-check.html" data-i18n="n10">SBOM checker</a>; to see your reporting deadlines, the <a href="art14.html" data-i18n="n12">Article 14 calculator</a>.</p>
 <div class="callout rv"><b>Need the rest of the paperwork?</b>We write all eight CRA documents for one product from your answers, by email. We have just started, so the first company that asks gets the full package free in return for a short review. <a href="index.html#check">Ask for a free check</a> and we reply within one working day.</div>
 <p class="disc">General information and a starting template, not legal advice. Adjust the texts to how your company actually works before you publish them.</p>
 </article>
@@ -96,7 +97,7 @@ c=c||'en';window.CRA_LANG=c;d.lang=c;if(c!=='en'){d.classList.add('i18n-wait');s
 <footer class="foot">
 <div class="foot-in">
 <p data-i18n="g60">CRA Desk prepares draft documentation based on information you provide. Not legal advice, certification or notified-body assessment.</p>
-<nav aria-label="Footer" data-i18n-aria-label="g65"><a data-i18n="g61" href="index.html">Home</a><a data-i18n="g62" href="legal.html">Legal &amp; privacy</a><a href="security-txt.html">security.txt generator</a><a href="sbom-check.html">SBOM checker</a><a href="art14.html">Article 14 calculator</a><a href="partners.html">Partners</a><a href="sample.html">Sample package</a><a href="mailto:cradesk@gmail.com">cradesk@gmail.com</a></nav>
+<nav aria-label="Footer" class="foot-cols"><div><b data-i18n="n1">Services</b><a href="index.html#check" data-i18n="n4">Free written check</a><a href="index.html#pricing" data-i18n="n5">Full documentation package</a><a href="index.html#pricing" data-i18n="n6">Scope check</a><a href="index.html#pricing" data-i18n="n7">Reporting kit (Art. 14)</a><a href="https://payhip.com/b/pA6gy" data-i18n="n8">Template kit, €79</a><a href="index.html#pricing" data-i18n="n9">Ongoing support</a></div><div><b data-i18n="n2">Free tools</b><a href="sbom-check.html" data-i18n="n10">SBOM checker</a><a href="security-txt.html" data-i18n="n11">security.txt generator</a><a href="art14.html" data-i18n="n12">Article 14 calculator</a><a href="sample.html" data-i18n="n13">Sample package</a><a href="cra-checklist.pdf" data-i18n="n14">CRA checklist (PDF)</a></div><div><b data-i18n="n3">Guides</b><a href="cra.html" data-i18n="n15">Does the CRA apply to you?</a><a href="red.html" data-i18n="n16">RED and EN 18031</a><a href="cra-bluetooth.html" data-i18n="n17">Bluetooth devices</a><a href="cra-raspberry-pi.html" data-i18n="n18">Raspberry Pi products</a><a href="cra-actively-exploited.html" data-i18n="n19">Actively exploited bugs</a></div><div><b>CRA Desk</b><a href="partners.html" data-i18n="n20">Partner program</a><a href="legal.html" data-i18n="n21">Legal &amp; privacy</a><a href="mailto:cradesk@gmail.com">cradesk@gmail.com</a></div></nav>
 </div>
 </footer>
 <script src="script.js?v=4"></script>
