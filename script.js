@@ -1,3 +1,19 @@
+// ---------- Visit statistics (GoatCounter, no cookies) ----------
+// Counts clicks on Payhip, Fiverr, email links and PDF downloads as events.
+window.gcEvent = function (name, title) {
+  if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: title || name, event: true });
+};
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href]');
+  if (!a) return;
+  var h = a.getAttribute('href'), m = h.match(/payhip\.com\/b\/(\w+)/);
+  if (m) gcEvent('buy-payhip-' + m[1], a.textContent.trim());
+  else if (/fiverr\.com/.test(h)) gcEvent('click-fiverr');
+  else if (/^mailto:/.test(h)) gcEvent('click-email');
+  else if (/\.pdf$/.test(h)) gcEvent('download-' + h.replace(/.*\//, ''));
+  else if (a.dataset.plan) gcEvent('plan-' + a.dataset.plan);
+});
+
 (function () {
   // ---------- Language and theme ----------
   var LANGS = window.CRA_LANGS;
@@ -24,7 +40,7 @@
     var sel = document.getElementById('lang'); if (sel) sel.value = code;
     var done = function (d) { DICT = d; apply(d); setThemeLabel(); document.documentElement.classList.remove('i18n-wait'); };
     if (code === 'en') return done({});
-    fetch('i18n/' + code + '.json?v=5').then(function (r) { return r.json(); }).then(done)
+    fetch('i18n/' + code + '.json?v=6').then(function (r) { return r.json(); }).then(done)
       .catch(function () { done({}); });
   }
   var sel = document.getElementById('lang');
@@ -149,6 +165,7 @@
       fetch('https://docs.google.com/forms/d/e/1FAIpQLSe8ZghkLHDbJ8WbW91qVjH0oS26pe4b9f6PKYK9mRMTt8Gl_g/formResponse', {
         method: 'POST', mode: 'no-cors', body: body
       }).then(function () {
+          gcEvent('form-sent-' + (v('plan') || 'request'));
           form.reset(); form.classList.remove('err');
           toast(T('j1'), T('j2'), true);
         })
